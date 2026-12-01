@@ -29,6 +29,9 @@ def main():
     params = jax.tree.map(lambda v: jnp.asarray(v, jnp.float32), params)
     vectors = extractor(SimpleAttentionNetwork(config))(params, jnp.array([ids]), jnp.array([ends]))
     with np.load(args.head) as head:
+        if "means" in head:
+            count = vectors.shape[1]
+            vectors = (vectors - head["means"][:count]) / head["scales"][:count]
         scores = logits(head, vectors, jnp.ones((1, len(args.options)), dtype=bool))
     probs = np.asarray(jax.nn.softmax(scores)[0])
     print(json.dumps({"choice": args.options[int(probs.argmax())], "probabilities": [

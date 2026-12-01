@@ -56,3 +56,17 @@ Brier score is the mean sum of squared differences from the supplied target dist
 The RTX 3080 trained on 5,000 examples for 10 epochs. Epoch 10 had the lowest validation loss (1.15455).
 On 600 eligible validation rows the head reached 51.83% accuracy and a Brier score of 0.47288.
 Uniform random selection has expected accuracy of 47.26% under the same tie rule. Uniform probabilities score 0.47454 on Brier.
+
+## Intent routing experiments
+
+See [the experiment journal](JOURNAL.md) for the hypotheses, published methods, splits, accuracy and input-length analysis.
+
+```bash
+bash scripts/download_intents.sh
+export XLA_PYTHON_CLIENT_PREALLOCATE=false
+.venv/bin/python -m needle_decision.intent
+.venv/bin/python -m needle_decision.route runs/banking77/head.npz 'My card has still not arrived'
+.venv/bin/python -m needle_decision.standardized
+```
+
+The intent trainer writes one head per dataset and a CSV of test outcomes for each catalog size. The routing command uses the saved catalog by default. Append candidate names to score a supplied list. The standardized Open-Jev checkpoint works with the original prediction command via `--head runs/standardized/head.npz`.
