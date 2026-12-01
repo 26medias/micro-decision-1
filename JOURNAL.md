@@ -51,3 +51,5 @@ Reproduce the runs with the commands in README.md. Each run writes per-example m
 Repeat the original training subset, eligibility limits and validation order. Standardize the query and option features separately with training-only statistics, then train the frozen pointer head for 30 epochs at learning rate 0.0003. Select the lowest validation loss and evaluate the saved head once on eligible official test examples. This experiment changes both the feature scaling and optimization schedule, so it measures their combined effect.
 
 Epoch 30 won validation selection. Accuracy rose from 51.83% to 65.83% on the same 600 validation rows, and Brier score fell from 0.47288 to 0.40373. On 1,060 eligible test rows the new head reached 61.98% and Brier 0.44558. The short-input mixed decision benchmark remains below 70%. No formal OOD evaluation was run.
+
+A fresh two-option smoke test exposed a failure. Given “A blue cube is on the table” and “What color is it?”, the Open-Jev head chose red over blue with 99.16% probability. The head's raw softmax can be confidently wrong on an unfamiliar prompt.
