@@ -49,3 +49,7 @@ The final command also works directly with the fitted weights in this branch. It
 | Open-Jev Choice, up to 8 options and 256 tokens | 1,060 | 63.21% | 61.79% |
 
 These scores cover single choices. The experiment evaluates the combined effects of depth selection, quantization and head refitting. The repository includes the [depth sweep and evaluation reports](benchmarks/tiny).
+
+### Transfer to new decisions
+
+The frozen Choice head scored 42.50% on BFCL function selection, 54.00% on COPA, 28.40% on fact-assisted OpenBookQA, and 19.25% on CommonsenseQA. Reversing the options changed the winning answer on more than half the examples in each dataset. [Baselines, input formats and per-example results](benchmarks/choice-transfer/README.md)

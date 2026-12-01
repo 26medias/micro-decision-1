@@ -1,0 +1,201 @@
+id,options,tokens,gold_position,permutation,status,predicted,reversed_prediction,lexical_prediction
+multiple_0,2,145,0,0 1,scored,1,0,0
+multiple_1,3,164,0,0 2 1,scored,1,0,0
+multiple_2,3,116,0,1 0 2,scored,0,2,0
+multiple_3,2,113,0,0 1,scored,1,1,0
+multiple_4,2,162,0,0 1,scored,1,1,1
+multiple_5,3,155,0,2 0 1,scored,0,1,0
+multiple_6,3,209,1,2 1 0,scored,0,2,1
+multiple_7,2,123,0,0 1,scored,1,0,0
+multiple_8,2,111,0,1 0,scored,1,0,0
+multiple_9,3,156,0,1 0 2,scored,1,2,0
+multiple_10,2,118,0,0 1,scored,1,1,0
+multiple_11,3,144,0,0 2 1,scored,0,2,0
+multiple_12,3,175,2,2 1 0,scored,0,1,2
+multiple_13,2,132,0,1 0,scored,1,1,0
+multiple_14,3,170,0,0 2 1,scored,1,0,0
+multiple_15,2,153,1,1 0,scored,1,1,1
+multiple_16,3,199,2,0 2 1,scored,1,1,2
+multiple_17,3,147,1,1 2 0,scored,0,0,1
+multiple_18,3,138,0,2 0 1,scored,1,1,0
+multiple_19,3,147,0,2 1 0,scored,2,1,0
+multiple_20,3,148,0,1 2 0,scored,1,1,0
+multiple_21,2,125,1,0 1,scored,0,0,1
+multiple_22,3,234,2,0 1 2,scored,2,0,2
+multiple_23,3,145,0,0 1 2,scored,0,2,0
+multiple_24,2,117,1,1 0,scored,1,0,0
+multiple_25,3,182,1,1 2 0,scored,2,0,1
+multiple_26,3,149,0,1 2 0,scored,1,1,0
+multiple_27,2,124,1,0 1,scored,0,1,1
+multiple_28,3,146,0,0 2 1,scored,1,2,0
+multiple_29,2,99,1,0 1,scored,1,0,0
+multiple_30,3,124,0,0 1 2,scored,2,2,0
+multiple_31,3,160,1,0 2 1,scored,1,1,1
+multiple_32,2,113,1,1 0,scored,1,0,1
+multiple_33,2,106,0,1 0,scored,1,0,0
+multiple_34,3,124,2,0 1 2,scored,2,0,2
+multiple_35,2,102,0,1 0,scored,1,1,0
+multiple_36,2,138,0,1 0,scored,0,0,0
+multiple_37,3,153,0,1 0 2,scored,2,0,0
+multiple_38,2,100,1,0 1,scored,0,0,1
+multiple_39,2,106,0,1 0,scored,1,1,0
+multiple_40,2,194,1,0 1,scored,1,1,0
+multiple_41,3,162,2,0 2 1,scored,0,0,2
+multiple_42,2,121,0,0 1,scored,0,1,0
+multiple_43,3,138,0,1 2 0,scored,1,1,0
+multiple_44,3,125,2,1 0 2,scored,2,2,2
+multiple_45,2,86,0,0 1,scored,1,0,0
+multiple_46,3,123,0,2 1 0,scored,2,2,0
+multiple_47,2,112,0,0 1,scored,1,0,0
+multiple_48,2,128,0,1 0,scored,1,0,0
+multiple_49,3,133,1,2 0 1,scored,1,2,2
+multiple_50,3,126,1,1 0 2,scored,1,2,1
+multiple_51,3,155,0,0 1 2,scored,0,2,0
+multiple_52,2,86,0,1 0,scored,1,1,0
+multiple_53,2,122,1,1 0,scored,1,1,0
+multiple_54,2,109,0,0 1,scored,1,1,0
+multiple_55,2,94,1,1 0,scored,1,1,1
+multiple_56,3,132,2,0 1 2,scored,2,0,2
+multiple_57,2,103,0,0 1,scored,0,0,0
+multiple_58,2,93,0,1 0,scored,1,1,0
+multiple_59,2,95,0,1 0,scored,1,0,0
+multiple_60,3,134,0,2 1 0,scored,1,1,0
+multiple_61,2,125,1,0 1,scored,0,1,1
+multiple_62,2,120,0,0 1,scored,1,1,0
+multiple_63,3,120,2,1 2 0,scored,0,2,2
+multiple_64,3,138,0,0 1 2,scored,2,1,0
+multiple_65,3,114,0,1 2 0,scored,2,1,0
+multiple_66,3,125,2,2 0 1,scored,0,0,2
+multiple_67,3,116,2,2 1 0,scored,0,2,2
+multiple_68,3,127,0,0 2 1,scored,0,2,1
+multiple_69,2,199,0,1 0,scored,0,1,0
+multiple_70,3,154,2,0 1 2,scored,2,0,0
+multiple_71,3,133,0,1 0 2,scored,1,1,0
+multiple_72,2,118,0,0 1,scored,0,0,0
+multiple_73,2,112,1,0 1,scored,1,0,1
+multiple_74,2,112,1,1 0,scored,1,1,1
+multiple_75,3,124,2,2 0 1,scored,0,0,2
+multiple_76,2,105,1,0 1,scored,0,1,1
+multiple_77,3,125,0,1 0 2,scored,1,1,0
+multiple_78,2,105,0,1 0,scored,1,1,0
+multiple_79,2,95,0,1 0,scored,1,0,0
+multiple_80,2,117,0,0 1,scored,1,0,0
+multiple_81,2,130,1,1 0,scored,1,1,1
+multiple_82,2,99,0,0 1,scored,1,0,0
+multiple_83,3,164,0,2 1 0,scored,0,2,0
+multiple_84,2,116,1,1 0,scored,1,0,1
+multiple_85,2,139,0,1 0,scored,0,1,0
+multiple_86,2,124,1,1 0,scored,0,1,1
+multiple_87,3,139,0,1 0 2,scored,1,1,0
+multiple_88,2,118,1,1 0,scored,1,0,1
+multiple_89,3,144,0,2 1 0,scored,0,2,0
+multiple_90,2,111,0,1 0,scored,1,0,0
+multiple_91,2,102,0,1 0,scored,0,1,0
+multiple_92,3,138,1,1 2 0,scored,0,2,0
+multiple_93,2,113,1,0 1,scored,1,1,1
+multiple_94,3,167,2,1 2 0,scored,0,2,2
+multiple_95,2,96,1,1 0,scored,0,1,1
+multiple_96,3,156,0,2 1 0,scored,1,1,0
+multiple_97,2,104,0,0 1,scored,1,1,0
+multiple_98,4,162,0,3 0 1 2,scored,1,2,0
+multiple_99,2,113,0,0 1,scored,1,0,0
+multiple_100,2,102,1,0 1,scored,1,0,1
+multiple_101,2,107,0,0 1,scored,0,1,0
+multiple_102,3,158,0,0 1 2,scored,2,1,0
+multiple_103,4,166,0,2 0 3 1,scored,0,0,0
+multiple_104,4,184,0,1 2 3 0,scored,0,0,0
+multiple_105,3,160,2,2 0 1,scored,2,2,2
+multiple_106,4,187,2,0 2 3 1,scored,2,2,2
+multiple_107,2,118,0,1 0,scored,1,0,0
+multiple_108,2,130,0,0 1,scored,0,0,0
+multiple_109,3,165,0,2 1 0,scored,0,2,0
+multiple_110,2,152,1,0 1,scored,0,0,1
+multiple_111,3,158,0,0 1 2,scored,1,2,0
+multiple_112,2,126,1,1 0,scored,1,1,1
+multiple_113,4,222,1,0 1 3 2,scored,0,0,1
+multiple_114,3,147,0,1 0 2,scored,0,2,0
+multiple_115,4,169,2,1 0 2 3,scored,2,2,2
+multiple_116,2,127,0,0 1,scored,1,0,0
+multiple_117,3,163,1,1 0 2,scored,1,1,1
+multiple_118,3,156,0,2 1 0,scored,1,1,0
+multiple_119,4,174,1,0 2 3 1,scored,0,2,1
+multiple_120,4,158,2,3 2 0 1,scored,1,1,2
+multiple_121,3,142,2,0 1 2,scored,2,1,2
+multiple_122,4,205,1,2 1 0 3,scored,2,2,1
+multiple_123,3,135,1,1 0 2,scored,1,2,1
+multiple_124,3,139,0,1 2 0,scored,2,2,1
+multiple_125,3,187,2,2 0 1,scored,0,2,2
+multiple_126,3,162,2,2 0 1,scored,2,2,2
+multiple_127,4,216,1,0 2 1 3,scored,0,2,1
+multiple_128,4,239,1,2 3 0 1,scored,3,3,1
+multiple_129,2,109,1,0 1,scored,1,0,1
+multiple_130,3,179,0,2 1 0,scored,2,2,0
+multiple_131,3,141,1,0 1 2,scored,1,1,1
+multiple_132,3,162,2,2 0 1,scored,2,1,2
+multiple_133,2,135,1,1 0,scored,1,0,1
+multiple_134,4,186,1,2 1 0 3,scored,3,3,1
+multiple_135,2,113,1,1 0,scored,0,0,1
+multiple_136,2,110,1,1 0,scored,1,1,1
+multiple_137,3,148,0,0 2 1,scored,0,0,0
+multiple_138,3,141,0,1 2 0,scored,2,2,0
+multiple_139,4,205,1,0 2 1 3,scored,0,2,1
+multiple_140,2,110,1,1 0,scored,0,1,1
+multiple_141,3,147,2,0 1 2,scored,1,1,2
+multiple_142,2,116,0,0 1,scored,0,1,0
+multiple_143,4,206,2,0 2 3 1,scored,0,0,2
+multiple_144,2,94,1,0 1,scored,1,1,1
+multiple_145,3,193,1,0 1 2,scored,1,0,1
+multiple_146,2,113,1,1 0,scored,1,1,1
+multiple_147,3,143,2,1 2 0,scored,1,0,2
+multiple_148,2,95,1,0 1,scored,1,0,1
+multiple_149,4,173,2,2 0 1 3,scored,1,0,2
+multiple_150,4,254,0,1 2 0 3,scored,3,3,0
+multiple_151,3,142,0,0 2 1,scored,2,0,0
+multiple_152,2,112,1,1 0,scored,1,1,1
+multiple_153,3,137,1,0 2 1,scored,1,1,0
+multiple_154,4,175,2,1 2 0 3,scored,0,0,2
+multiple_155,3,135,1,2 0 1,scored,2,1,1
+multiple_156,3,147,0,0 2 1,scored,0,0,0
+multiple_157,2,106,1,0 1,scored,1,0,1
+multiple_158,4,192,1,1 2 0 3,scored,3,0,1
+multiple_159,3,172,0,2 0 1,scored,0,2,0
+multiple_160,4,189,0,2 3 1 0,scored,0,3,0
+multiple_161,3,164,2,0 2 1,scored,2,0,2
+multiple_162,2,114,0,1 0,scored,1,0,0
+multiple_163,2,141,0,0 1,scored,1,1,0
+multiple_164,4,209,0,3 2 1 0,scored,1,3,0
+multiple_165,3,153,1,0 2 1,scored,1,0,1
+multiple_166,3,148,0,2 1 0,scored,2,0,0
+multiple_167,3,136,2,1 0 2,scored,2,1,1
+multiple_168,3,148,1,0 1 2,scored,1,0,1
+multiple_169,2,97,1,0 1,scored,1,1,1
+multiple_170,4,199,1,2 3 1 0,scored,1,0,1
+multiple_171,2,112,0,1 0,scored,0,1,0
+multiple_172,4,165,2,2 0 3 1,scored,0,3,2
+multiple_173,3,157,1,1 0 2,scored,0,1,1
+multiple_174,2,103,0,0 1,scored,0,0,0
+multiple_175,4,186,3,0 1 2 3,scored,0,3,3
+multiple_176,4,192,3,2 1 0 3,scored,0,3,3
+multiple_177,3,147,0,0 1 2,scored,1,1,0
+multiple_178,4,187,1,1 2 0 3,scored,3,2,1
+multiple_179,3,151,2,2 1 0,scored,2,2,2
+multiple_180,4,187,2,0 2 3 1,scored,1,2,2
+multiple_181,4,182,1,0 3 1 2,scored,2,2,1
+multiple_182,4,173,2,2 3 1 0,scored,1,1,2
+multiple_183,3,141,2,0 1 2,scored,0,0,2
+multiple_184,3,135,0,1 0 2,scored,0,2,0
+multiple_185,2,120,1,0 1,scored,0,1,1
+multiple_186,2,115,1,1 0,scored,0,1,1
+multiple_187,4,177,2,1 0 2 3,scored,2,2,2
+multiple_188,4,204,2,1 3 2 0,scored,0,3,2
+multiple_189,2,100,1,0 1,scored,1,1,1
+multiple_190,3,149,2,0 1 2,scored,0,0,2
+multiple_191,4,193,3,0 1 2 3,scored,3,3,3
+multiple_192,3,144,1,2 0 1,scored,1,1,1
+multiple_193,4,181,2,0 2 3 1,scored,2,2,2
+multiple_194,4,195,0,2 3 0 1,scored,1,0,0
+multiple_195,3,153,0,2 0 1,scored,0,2,0
+multiple_196,4,195,3,2 0 1 3,scored,2,3,3
+multiple_197,4,206,2,0 3 2 1,scored,1,1,2
+multiple_198,4,209,2,1 3 0 2,scored,0,0,2
+multiple_199,2,114,1,1 0,scored,1,0,1

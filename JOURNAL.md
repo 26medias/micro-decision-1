@@ -83,3 +83,7 @@ The bundle measured 11.75 MB unpacked, down 69.1% from the 37.97 MB compact rele
 ## 2026-12-01 · Bare ESP32-S3 USB test
 
 The ROM responded to `esptool --port /dev/ttyACM0 flash-id` over native USB Serial/JTAG. It identified an ESP32-S3 revision 0.2 with 4 MiB flash (4,194,304 bytes) and 2 MiB embedded PSRAM. The current six-layer backbone alone occupies 9,111,552 bytes. We also exported the minimum two-layer Cactus rung using the same CQ2 settings and measured 6,878,464 bytes before adding a tokenizer, head or firmware. Both exceed the entire onboard flash. The probe reset the board and left flash contents intact. On-device inference remains untested.
+
+## 2026-12-01 · Generic Choice transfer
+
+Ran the unchanged six-layer Choice head on four external labeled splits. All 2,021 examples fit. On BFCL function selection the model got 85/200 and a word-overlap scorer got 188/200. COPA, fact-assisted OpenBookQA and CommonsenseQA were close to random choice. Reversing the same options changed the selected answer in 55–73% of cases across the four datasets. These results limit the generality suggested by the earlier 61.79% on eligible Open-Jev test questions. [Methods, datasets and per-case predictions](benchmarks/choice-transfer/README.md)
