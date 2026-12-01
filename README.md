@@ -47,15 +47,15 @@ Reversing the options preserved the selected answer on **24.79%** of cases for f
 
 ### Familiar tasks and latency
 
-On **582 paired test requests**, compact Needle answered seven more banking requests correctly. Jev 1.14.0 answered thirteen more assistant requests and sixteen more Open-Jev questions correctly. Local Needle had lower median latency on all three tasks.
+This benchmark compares **our 20-layer Needle Decision model (37.97 MB bundle)** with hosted **TypeSafe Jev 1.14.0**. On 582 paired test requests, Needle Decision answered seven more banking requests correctly. Jev 1.14.0 answered thirteen more assistant requests and sixteen more Open-Jev questions correctly. Local Needle Decision had lower median latency on all three tasks.
 
-| Task | Cases | Needle accuracy | Jev accuracy | Needle median | Jev median |
+| Task | Cases | Needle Decision accuracy | Jev accuracy | Needle Decision median latency | Jev median latency |
 |---|---:|---:|---:|---:|---:|
 | Banking77 · 77 intents | 154 | **77.9%** | 73.4% | 5.1 ms | 75.0 ms |
 | CLINC150 · 150 intents | 300 | 86.7% | **91.0%** | 33.9 ms | 83.0 ms |
 | Open-Jev Choice | 128 | 60.2% | **72.7%** | 6.8 ms | 75.3 ms |
 
-Needle used task-specific heads on a warmed-up RTX 3080. Jev received the same cases without demonstrations, and its latency includes the HTTPS round trip. [Full benchmark with Brier scores, p95 latency, and per-case records](benchmarks/jev/README.md).
+Needle Decision ran the trained head for each task on a warmed-up RTX 3080. Jev received the same cases without demonstrations, and its latency includes the HTTPS round trip. [Full benchmark with Brier scores, p95 latency, and per-case records](benchmarks/jev/README.md).
 
 ## The missing-card test
 
