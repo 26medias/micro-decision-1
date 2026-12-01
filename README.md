@@ -1,6 +1,22 @@
 # Needle Decision
 
-This project starts with the Needle 3 backbone. A trainable pointer head will return one probability per supplied option.
+Needle Decision selects an option and returns a probability for every candidate. It uses the full pretrained Needle 3 backbone with a separately trained scoring head. The backbone weights are frozen.
+
+| Trained head | Held-out task | Test accuracy |
+|---|---|---:|
+| [Banking77](models/banking77.npz) | Route among 77 known intents, 3,080 utterances | 81.30% |
+| [CLINC150](models/clinc150.npz) | Route among 150 known intents, 4,500 in-scope utterances | 86.20% |
+| [Open-Jev](models/standardized.npz) | Choose among 2–8 options, 1,060 test examples within 256 tokens | 61.98% |
+
+The routing heads encode the utterance and candidate names independently, then score candidates by dot product. The Open-Jev head reads the state, question, and options together. Both approaches score the supplied options directly without generating answer tokens.
+
+Each committed head is under 1 MiB. Inference also loads the 231 MiB Needle checkpoint and its tokenizer. A speed comparison against stock Needle on the same hardware and inputs remains open.
+
+After installing the CUDA environment and downloading the backbone as shown below, try a committed head.
+
+```bash
+.venv/bin/python -m needle_decision.route models/banking77.npz 'My card has still not arrived'
+```
 
 ## Data
 
@@ -25,8 +41,7 @@ Use the full Needle 3 backbone for the first experiment.
 Read each option's hidden state and the final decision marker before the vocabulary projection.
 Train two 128-dimensional projections. Use their scaled dot product to score each option.
 
-First train the head with the backbone frozen. Then compare it with a head trained jointly with LoRA.
-Use the calibration split for temperature fitting. Report accuracy and Brier score on the test and OOD splits.
+The completed runs trained only the scoring heads. LoRA, temperature calibration, and OOD evaluation remain future experiments.
 The frozen-backbone trainer uses the Cactus stack output before vocabulary projection. [Cactus source](https://github.com/cactus-compute/cactus/tree/f16bf49d96925a636cfc296c6512a4cc7f08836f)
 
 ## Train the frozen head on CUDA
