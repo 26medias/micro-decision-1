@@ -21,12 +21,17 @@ def decision_tokenizer(config, compact):
     return get_tokenizer(config.vocab_size)
 
 
-def load_backbone(compact=False):
-    if not compact:
+TINY_ARCHIVE = Path("models/tiny/needle3.cact")
+TINY_SHA = "58e65792a9de8231b1eea986dd9fddf03e0457c8b32447d45ee9cd59e77c947e"
+
+
+def load_backbone(compact=False, tiny=False):
+    if not (compact or tiny):
         return load_checkpoint("checkpoints/needle3.safetensors")
-    if hashlib.sha256(ARCHIVE.read_bytes()).hexdigest() != ARCHIVE_SHA:
-        raise ValueError("Expected the documented full-depth Needle 3 archive")
-    geometry, tensors = read_export(ARCHIVE)
+    archive, digest = (TINY_ARCHIVE, TINY_SHA) if tiny else (ARCHIVE, ARCHIVE_SHA)
+    if hashlib.sha256(archive.read_bytes()).hexdigest() != digest:
+        raise ValueError("Unexpected Needle 3 archive checksum")
+    geometry, tensors = read_export(archive)
     config = TransformerConfig.from_saved(geometry)
     # Undo the layout changes in cactus.model.export._tensors. read_export
     # already decodes the native codebooks and group norms.

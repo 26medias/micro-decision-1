@@ -22,9 +22,10 @@ def main():
         parser.error("Supply 2 through 8 options")
     with np.load(args.head) as head:
         compact = bool(head.get("compact", False))
-        params, config = load_backbone(compact)
+        tiny = bool(head.get("tiny", False))
+        params, config = load_backbone(compact, tiny)
     config.dtype = "float32"
-    ids, ends = encode(decision_tokenizer(config, compact), args.state, args.question, args.options)
+    ids, ends = encode(decision_tokenizer(config, compact or tiny), args.state, args.question, args.options)
     if len(ids) > 256:
         parser.error("Encoded input exceeds the training limit of 256 tokens")
     params = jax.tree.map(lambda v: jnp.asarray(v, jnp.float32), params)

@@ -14,12 +14,15 @@ from .train import extractor, features, logits, loss
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compact", action="store_true")
+    variants = parser.add_mutually_exclusive_group()
+    variants.add_argument("--compact", action="store_true")
+    variants.add_argument("--tiny", action="store_true")
     args = parser.parse_args()
-    p, c = load_backbone(args.compact)
+    output = Path("runs/tiny" if args.tiny else "runs/compact" if args.compact else "runs")
+    p, c = load_backbone(args.compact, args.tiny)
     c.dtype = "float32"
     p = jax.device_put(jax.tree.map(lambda v: np.asarray(v, np.float32), p))
-    tok = decision_tokenizer(c, args.compact)
+    tok = decision_tokenizer(c, args.compact or args.tiny)
     extract = extractor(SimpleAttentionNetwork(c))
 
     def load(split, count, seed):
@@ -58,12 +61,10 @@ def main():
         v = float(loss(head, *val))
         if v < best_loss:
             best, best_epoch, best_loss = head, epoch + 1, v
-    directory = Path(
-        "runs/compact/standardized" if args.compact else "runs/standardized"
-    )
+    directory = output / "standardized"
     directory.mkdir(parents=True, exist_ok=True)
     np.savez(
-        directory / "head.npz", **best, means=means, scales=scales, compact=args.compact
+        directory / "head.npz", **best, means=means, scales=scales, compact=args.compact, tiny=args.tiny
     )
     results = {}
     for split, batch in [

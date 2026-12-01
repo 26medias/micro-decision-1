@@ -71,3 +71,11 @@ All three normal inference commands loaded from a clean extracted bundle with th
 ## Hosted Jev comparison
 
 Both engines completed all 582 paired cases. See [accuracy, Brier score, latency and per-case records](benchmarks/jev/README.md).
+
+## 2026-12-01 · Needle 3 under 14 MB
+
+Fetched the Better Stack transcript with content-gen-mcp. The presenter runs the published Needle 2 model and describes quantization-aware training at two bits. We tested a different route available from our Needle 3 checkpoint: post-training CQ2 on matrices, Cactus depth rungs, and fitting new decision heads against the decoded weights. [Video at 3:52](https://www.youtube.com/watch?v=M24yg6ZM7-I&t=232s)
+
+A full-depth two-bit export still took 33.25 MB. With an 11.30 MB backbone allowance, the first rung that fit had six layers. Moving from seven to six dropped one n-gram embedding site and saved 4.64 MB. We chose depth on size alone, then used validation loss to choose each head's training epoch.
+
+The bundle measured 11.75 MB unpacked, down 69.1% from the 37.97 MB compact release. Across the same official splits, accuracy fell by 0.91 percentage points on Banking77, 0.22 on CLINC150 and 1.42 on eligible Open-Jev Choice. From a clean extraction with Hugging Face offline, the packaged heads selected card_arrival from 77 labels, weather from 150, and Monday from two choices. We tested the Python/JAX runner on the RTX 3080. [Build, evaluation and reproduction guide](TINY.md)

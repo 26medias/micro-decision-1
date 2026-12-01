@@ -31,8 +31,8 @@ def datasets():
     yield "clinc150", clinc["train"], clinc["val"], clinc["test"]
 
 
-def encoder(batch_size=32, compact=False):
-    p, c = load_backbone(compact)
+def encoder(batch_size=32, compact=False, tiny=False):
+    p, c = load_backbone(compact, tiny)
     c.dtype = "float32"
     model = SimpleAttentionNetwork(c)
     params = jax.device_put(jax.tree.map(lambda a: np.asarray(a, np.float32), p))
@@ -48,7 +48,7 @@ def encoder(batch_size=32, compact=False):
         h = aux["intermediates"]["stack"]["__call__"][0][0]
         return (h * mask[:, :, None]).sum(1) / mask.sum(1, keepdims=True)
 
-    tokenizer = decision_tokenizer(c, compact)
+    tokenizer = decision_tokenizer(c, compact or tiny)
 
     def encode(texts):
         tokens = [tokenizer.encode(s) for s in texts]
@@ -149,11 +149,14 @@ def evaluate(logits, y, lengths, optlen):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compact", action="store_true")
+    variants = parser.add_mutually_exclusive_group()
+    variants.add_argument("--compact", action="store_true")
+    variants.add_argument("--tiny", action="store_true")
     args = parser.parse_args()
-    encode = encoder(compact=args.compact)
+    output = Path("runs/tiny" if args.tiny else "runs/compact" if args.compact else "runs")
+    encode = encoder(compact=args.compact, tiny=args.tiny)
     for name, train, val, test in datasets():
-        directory = (Path("runs/compact") if args.compact else Path("runs")) / name
+        directory = output / name
         directory.mkdir(exist_ok=True, parents=True)
         names = sorted({label for _, label in train})
         label_id = {s: i for i, s in enumerate(names)}
@@ -184,7 +187,7 @@ def main():
             option_mean=om,
             option_scale=os,
             names=names,
-            compact=args.compact,
+            compact=args.compact, tiny=args.tiny,
         )
         logits = np.asarray(scores(head, x[end:], options))
         records, summary = evaluate(logits, y[end:], lengths[end:], optlen)
