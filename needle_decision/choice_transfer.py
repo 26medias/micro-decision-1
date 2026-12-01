@@ -1,5 +1,6 @@
-"""Evaluate the frozen six-layer Choice head on external labeled decisions."""
+"""Evaluate the frozen Needle Choice heads on external labeled decisions."""
 
+import argparse
 import csv
 from dataclasses import dataclass
 import json
@@ -74,12 +75,17 @@ def wordset(text):
 
 
 def main():
-    p, c = load_backbone(tiny=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", choices=("tiny", "compact"), default="tiny")
+    model = parser.parse_args().model
+    output = OUT if model == "tiny" else OUT / model
+    output.mkdir(parents=True, exist_ok=True)
+    p, c = load_backbone(compact=model == "compact", tiny=model == "tiny")
     c.dtype = "float32"
     params = jax.device_put(jax.tree.map(lambda a: np.asarray(a, np.float32), p))
     tok = decision_tokenizer(c, True)
     extract = extractor(SimpleAttentionNetwork(c))
-    with np.load("models/tiny/standardized.npz") as archive:
+    with np.load(f"models/{model}/standardized.npz") as archive:
         head = dict(archive)
 
     @jax.jit
@@ -135,7 +141,7 @@ def main():
                     r["reversed_prediction"] = r["options"] - 1 - int(pred)
                 else:
                     r["predicted"] = int(pred)
-        with (OUT / f"{name}.csv").open("w") as f:
+        with (output / f"{name}.csv").open("w") as f:
             w = csv.DictWriter(f, fieldnames=records[0], lineterminator="\n")
             w.writeheader()
             w.writerows(records)

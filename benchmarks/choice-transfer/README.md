@@ -1,4 +1,19 @@
-# How well does the six-layer Choice model transfer?
+# How well do the Needle Choice models transfer?
+
+## Full-depth compact versus six-layer tiny
+
+The 37.97 MB bundle's 20-layer backbone and fitted Choice head answered 523 of 2,021 cases correctly (25.88%). The six-layer model answered 516 (25.53%). We checked that source IDs, candidate permutations, gold labels, token counts, eligibility and lexical predictions matched on every paired row.
+
+| Task | Six-layer accuracy | Full-depth correct | Full-depth accuracy | Full-depth reversed accuracy | Full-depth same choice after reversal |
+|---|---:|---:|---:|---:|---:|
+| BFCL function selection | 42.50% | 86 / 200 | 43.00% | 39.00% | 26.00% |
+| COPA | 54.00% | 52 / 100 | 52.00% | 46.00% | 18.00% |
+| OpenBookQA with supporting fact | 28.40% | 130 / 500 | 26.00% | 26.60% | 28.20% |
+| CommonsenseQA | 19.25% | 255 / 1,221 | 20.88% | 22.19% | 23.75% |
+
+The full-depth model got 352 questions right that the six-layer model missed and missed 345 that the six-layer model got right. The net gain of seven depends on the task mix. Option order still mattered: on COPA the full-depth model changed its choice on 82 of 100 questions after swapping the two options. These results compare the two released backbone/head pairs; each head was fitted on its own backbone's features. [Paired counts and input-length correlations](paired-summary.csv) · [Full-depth per-case predictions](compact)
+
+## Six-layer results and shared baselines
 
 We ran the existing Open-Jev Choice head and 9,111,552-byte Needle 3 backbone on four external English datasets. Every labeled example in the selected splits fit within eight options and 256 encoded tokens. The model received zero demonstrations and no task-specific fitting. All runs used JAX on an RTX 3080.
 
@@ -36,4 +51,6 @@ bash scripts/download_choice_transfer.sh
 OPENBLAS_NUM_THREADS=1 XLA_PYTHON_CLIENT_PREALLOCATE=false .venv/bin/python -m needle_decision.choice_transfer
 ```
 
-The download script verifies each source against [data.sha256](data.sha256). The Choice head SHA-256 is `16c2ff91868ff4e89345f2ee7a4d42fed2520c7130e1433132fc88e93f5ec4ee`. The adjacent CSVs give the source ID, token count, permutation, gold index and all three predictions. Indices are zero-based and refer to the shuffled list, including for the reversed pass.
+For the full-depth run, fetch the pinned archive as described in [the compact guide](../../COMPACT.md) and repeat the evaluation with `--model compact`. This writes the full-depth CSVs under `compact/`. The full-depth Choice head SHA-256 is `f40941ea636c599ef66f6ea86faa222f4d9463cb6582f993bfb5bd624ae0b5f6`.
+
+The download script verifies each source against [data.sha256](data.sha256). The six-layer Choice head SHA-256 is `16c2ff91868ff4e89345f2ee7a4d42fed2520c7130e1433132fc88e93f5ec4ee`. The adjacent CSVs give the source ID, token count, permutation, gold index and all three predictions. Indices are zero-based and refer to the shuffled list, including for the reversed pass.

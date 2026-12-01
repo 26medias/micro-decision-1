@@ -87,3 +87,7 @@ The ROM responded to `esptool --port /dev/ttyACM0 flash-id` over native USB Seri
 ## 2026-12-01 · Generic Choice transfer
 
 Ran the unchanged six-layer Choice head on four external labeled splits. All 2,021 examples fit. On BFCL function selection the model got 85/200 and a word-overlap scorer got 188/200. COPA, fact-assisted OpenBookQA and CommonsenseQA were close to random choice. Reversing the same options changed the selected answer in 55–73% of cases across the four datasets. These results limit the generality suggested by the earlier 61.79% on eligible Open-Jev test questions. [Methods, datasets and per-case predictions](benchmarks/choice-transfer/README.md)
+
+## 2026-12-01 · Full-depth Choice transfer comparison
+
+Tested the 37.97 MB compact release on the same 2,021 examples and both option orders as the six-layer run. Its fitted Choice head scored 43.00% on BFCL, 52.00% on COPA, 26.00% on fact-assisted OpenBookQA and 20.88% on CommonsenseQA. Across these splits it gained seven correct answers. On reversing candidates it retained the same choice on 501 of 2,021 cases. [Paired results and predictions for both releases](benchmarks/choice-transfer/README.md)

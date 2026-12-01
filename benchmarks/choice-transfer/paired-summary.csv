@@ -1,0 +1,5 @@
+dataset,scored,tiny_correct,compact_correct,tiny_only_correct,compact_only_correct,compact_reversed_correct,compact_reversal_same,compact_tokens_correct_r
+bfcl,200,85,86,42,43,78,52,-0.291
+copa,100,54,52,26,24,46,18,-0.055
+openbook,500,142,130,94,82,133,141,-0.121
+csqa,1221,235,255,183,203,271,290,0.003
