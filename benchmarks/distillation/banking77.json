@@ -1,0 +1,20 @@
+{
+  "train": 8996,
+  "validation": 1000,
+  "test": 3080,
+  "bins": 8192,
+  "labels": {
+    "validation_nll": 0.3656767010688782,
+    "fp32_test_correct": 2772,
+    "int8_test_correct": 2770,
+    "accuracy": 0.8993506493506493,
+    "bytes": 680182
+  },
+  "distilled": {
+    "validation_nll": 0.38534000515937805,
+    "fp32_test_correct": 2757,
+    "int8_test_correct": 2757,
+    "accuracy": 0.8951298701298701,
+    "bytes": 680182
+  }
+}
