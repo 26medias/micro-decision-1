@@ -91,3 +91,7 @@ Ran the unchanged six-layer Choice head on four external labeled splits. All 2,0
 ## 2026-12-01 · Full-depth Choice transfer comparison
 
 Tested the 37.97 MB compact release on the same 2,021 examples and both option orders as the six-layer run. Its fitted Choice head scored 43.00% on BFCL, 52.00% on COPA, 26.00% on fact-assisted OpenBookQA and 20.88% on CommonsenseQA. Across these splits it gained seven correct answers. On reversing candidates it retained the same choice on 501 of 2,021 cases. [Paired results and predictions for both releases](benchmarks/choice-transfer/README.md)
+
+## 2026-12-01 · Original Needle 3 transfer
+
+Used the untouched native 20-layer archive for all 2,021 generic Choice cases in both orders. On the primary order it proposed 259 valid selections, of which 73 were correct. The SDK released 17 correct selections by default. Supplying the original BFCL tools directly changed the result: it proposed the correct function on 187/200 cases and released 177 correct calls. Reversing the schemas also yielded 187 correct proposals. The two native-tool passes agreed on 184 of 194 cases with a valid selection in both orders. This test graded only the selected function name. [Results, scoring rules and per-case records](benchmarks/choice-transfer/stock/README.md)

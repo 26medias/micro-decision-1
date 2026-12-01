@@ -1,0 +1,201 @@
+id,permutation,gold_position,predicted,status,reversed_prediction,reversed_status
+multiple_0,0 1,0,,no_call,,no_call
+multiple_1,0 2 1,0,,no_call,,no_call
+multiple_2,1 0 2,0,2,suppressed,0,suppressed
+multiple_3,0 1,0,,no_call,,no_call
+multiple_4,0 1,0,,no_call,,no_call
+multiple_5,2 0 1,0,,no_call,,no_call
+multiple_6,2 1 0,1,,no_call,,no_call
+multiple_7,0 1,0,,no_call,,no_call
+multiple_8,1 0,0,,no_call,,no_call
+multiple_9,1 0 2,0,,no_call,,no_call
+multiple_10,0 1,0,,no_call,,no_call
+multiple_11,0 2 1,0,,no_call,,no_call
+multiple_12,2 1 0,2,,no_call,,no_call
+multiple_13,1 0,0,,no_call,,no_call
+multiple_14,0 2 1,0,,no_call,,no_call
+multiple_15,1 0,1,,no_call,,no_call
+multiple_16,0 2 1,2,,no_call,,no_call
+multiple_17,1 2 0,1,,no_call,,no_call
+multiple_18,2 0 1,0,,invalid,,invalid
+multiple_19,2 1 0,0,,no_call,,invalid
+multiple_20,1 2 0,0,,no_call,,no_call
+multiple_21,0 1,1,,no_call,,no_call
+multiple_22,0 1 2,2,,no_call,,no_call
+multiple_23,0 1 2,0,1,suppressed,,no_call
+multiple_24,1 0,1,0,released,,invalid
+multiple_25,1 2 0,1,,no_call,,no_call
+multiple_26,1 2 0,0,,no_call,,no_call
+multiple_27,0 1,1,0,suppressed,,no_call
+multiple_28,0 2 1,0,,no_call,,no_call
+multiple_29,0 1,1,0,suppressed,,invalid
+multiple_30,0 1 2,0,,no_call,,no_call
+multiple_31,0 2 1,1,,no_call,,no_call
+multiple_32,1 0,1,,no_call,,no_call
+multiple_33,1 0,0,,invalid,,invalid
+multiple_34,0 1 2,2,,no_call,,no_call
+multiple_35,1 0,0,,invalid,,no_call
+multiple_36,1 0,0,,no_call,,no_call
+multiple_37,1 0 2,0,,no_call,,no_call
+multiple_38,0 1,1,1,suppressed,0,suppressed
+multiple_39,1 0,0,0,suppressed,,no_call
+multiple_40,0 1,1,,no_call,,no_call
+multiple_41,0 2 1,2,,no_call,,no_call
+multiple_42,0 1,0,,no_call,,no_call
+multiple_43,1 2 0,0,,no_call,,no_call
+multiple_44,1 0 2,2,,no_call,,no_call
+multiple_45,0 1,0,,no_call,,no_call
+multiple_46,2 1 0,0,,no_call,,no_call
+multiple_47,0 1,0,,no_call,,no_call
+multiple_48,1 0,0,,invalid,,invalid
+multiple_49,2 0 1,1,,no_call,,no_call
+multiple_50,1 0 2,1,,no_call,,no_call
+multiple_51,0 1 2,0,,no_call,,no_call
+multiple_52,1 0,0,,no_call,,no_call
+multiple_53,1 0,1,,no_call,,no_call
+multiple_54,0 1,0,,no_call,,no_call
+multiple_55,1 0,1,,no_call,,no_call
+multiple_56,0 1 2,2,,no_call,,no_call
+multiple_57,0 1,0,,no_call,,no_call
+multiple_58,1 0,0,,invalid,,invalid
+multiple_59,1 0,0,,no_call,,no_call
+multiple_60,2 1 0,0,,no_call,,no_call
+multiple_61,0 1,1,,invalid,,invalid
+multiple_62,0 1,0,,invalid,,invalid
+multiple_63,1 2 0,2,,no_call,,no_call
+multiple_64,0 1 2,0,,no_call,,no_call
+multiple_65,1 2 0,0,,no_call,,no_call
+multiple_66,2 0 1,2,,no_call,,no_call
+multiple_67,2 1 0,2,,no_call,,no_call
+multiple_68,0 2 1,0,,invalid,,invalid
+multiple_69,1 0,0,,no_call,,no_call
+multiple_70,0 1 2,2,,invalid,,invalid
+multiple_71,1 0 2,0,,no_call,,no_call
+multiple_72,0 1,0,,no_call,,no_call
+multiple_73,0 1,1,,invalid,1,released
+multiple_74,1 0,1,,no_call,,no_call
+multiple_75,2 0 1,2,,no_call,,no_call
+multiple_76,0 1,1,,no_call,,no_call
+multiple_77,1 0 2,0,,invalid,,invalid
+multiple_78,1 0,0,,invalid,,invalid
+multiple_79,1 0,0,,no_call,,no_call
+multiple_80,0 1,0,,no_call,,no_call
+multiple_81,1 0,1,,invalid,0,suppressed
+multiple_82,0 1,0,,no_call,,no_call
+multiple_83,2 1 0,0,,no_call,,no_call
+multiple_84,1 0,1,,invalid,,invalid
+multiple_85,1 0,0,,no_call,,no_call
+multiple_86,1 0,1,,invalid,0,suppressed
+multiple_87,1 0 2,0,,no_call,,no_call
+multiple_88,1 0,1,,no_call,,no_call
+multiple_89,2 1 0,0,,no_call,,no_call
+multiple_90,1 0,0,,invalid,0,suppressed
+multiple_91,1 0,0,,no_call,,no_call
+multiple_92,1 2 0,1,,invalid,,invalid
+multiple_93,0 1,1,0,suppressed,1,suppressed
+multiple_94,1 2 0,2,,no_call,,no_call
+multiple_95,1 0,1,,invalid,,invalid
+multiple_96,2 1 0,0,,no_call,,no_call
+multiple_97,0 1,0,,no_call,,no_call
+multiple_98,3 0 1 2,0,,no_call,,no_call
+multiple_99,0 1,0,,no_call,,no_call
+multiple_100,0 1,1,,no_call,,no_call
+multiple_101,0 1,0,,invalid,,no_call
+multiple_102,0 1 2,0,,no_call,,no_call
+multiple_103,2 0 3 1,0,,no_call,,no_call
+multiple_104,1 2 3 0,0,,no_call,,no_call
+multiple_105,2 0 1,2,,no_call,,no_call
+multiple_106,0 2 3 1,2,,no_call,,no_call
+multiple_107,1 0,0,,no_call,,no_call
+multiple_108,0 1,0,,no_call,,no_call
+multiple_109,2 1 0,0,,no_call,,no_call
+multiple_110,0 1,1,,no_call,,no_call
+multiple_111,0 1 2,0,,no_call,,no_call
+multiple_112,1 0,1,,no_call,,no_call
+multiple_113,0 1 3 2,1,,no_call,,no_call
+multiple_114,1 0 2,0,,no_call,,no_call
+multiple_115,1 0 2 3,2,,no_call,,no_call
+multiple_116,0 1,0,,no_call,,no_call
+multiple_117,1 0 2,1,,no_call,,no_call
+multiple_118,2 1 0,0,,no_call,,no_call
+multiple_119,0 2 3 1,1,,no_call,,no_call
+multiple_120,3 2 0 1,2,,no_call,,no_call
+multiple_121,0 1 2,2,,no_call,,no_call
+multiple_122,2 1 0 3,1,,no_call,,no_call
+multiple_123,1 0 2,1,,no_call,,no_call
+multiple_124,1 2 0,0,,no_call,,no_call
+multiple_125,2 0 1,2,,no_call,,no_call
+multiple_126,2 0 1,2,,no_call,,no_call
+multiple_127,0 2 1 3,1,,no_call,,no_call
+multiple_128,2 3 0 1,1,,no_call,,no_call
+multiple_129,0 1,1,,no_call,,no_call
+multiple_130,2 1 0,0,,no_call,,no_call
+multiple_131,0 1 2,1,,no_call,,no_call
+multiple_132,2 0 1,2,,no_call,,no_call
+multiple_133,1 0,1,,no_call,,no_call
+multiple_134,2 1 0 3,1,,no_call,,no_call
+multiple_135,1 0,1,,no_call,,no_call
+multiple_136,1 0,1,,no_call,,no_call
+multiple_137,0 2 1,0,,no_call,,no_call
+multiple_138,1 2 0,0,,no_call,,no_call
+multiple_139,0 2 1 3,1,,no_call,,no_call
+multiple_140,1 0,1,,no_call,,no_call
+multiple_141,0 1 2,2,,no_call,,no_call
+multiple_142,0 1,0,,no_call,,no_call
+multiple_143,0 2 3 1,2,,no_call,,no_call
+multiple_144,0 1,1,,no_call,,no_call
+multiple_145,0 1 2,1,,no_call,,no_call
+multiple_146,1 0,1,,no_call,,no_call
+multiple_147,1 2 0,2,,no_call,,no_call
+multiple_148,0 1,1,,no_call,,no_call
+multiple_149,2 0 1 3,2,,no_call,,no_call
+multiple_150,1 2 0 3,0,,no_call,,no_call
+multiple_151,0 2 1,0,,no_call,,no_call
+multiple_152,1 0,1,,no_call,,no_call
+multiple_153,0 2 1,1,,no_call,,no_call
+multiple_154,1 2 0 3,2,,no_call,,no_call
+multiple_155,2 0 1,1,,no_call,,no_call
+multiple_156,0 2 1,0,,no_call,,no_call
+multiple_157,0 1,1,,no_call,,no_call
+multiple_158,1 2 0 3,1,,no_call,,no_call
+multiple_159,2 0 1,0,,no_call,,no_call
+multiple_160,2 3 1 0,0,,no_call,,no_call
+multiple_161,0 2 1,2,,no_call,,no_call
+multiple_162,1 0,0,,no_call,,no_call
+multiple_163,0 1,0,,no_call,,no_call
+multiple_164,3 2 1 0,0,,no_call,,no_call
+multiple_165,0 2 1,1,,no_call,,no_call
+multiple_166,2 1 0,0,,no_call,,no_call
+multiple_167,1 0 2,2,,no_call,,no_call
+multiple_168,0 1 2,1,,no_call,,no_call
+multiple_169,0 1,1,,no_call,,no_call
+multiple_170,2 3 1 0,1,,no_call,,no_call
+multiple_171,1 0,0,,no_call,,no_call
+multiple_172,2 0 3 1,2,,no_call,,no_call
+multiple_173,1 0 2,1,,no_call,,no_call
+multiple_174,0 1,0,,no_call,,no_call
+multiple_175,0 1 2 3,3,,no_call,,no_call
+multiple_176,2 1 0 3,3,,no_call,,no_call
+multiple_177,0 1 2,0,,no_call,,no_call
+multiple_178,1 2 0 3,1,,no_call,,no_call
+multiple_179,2 1 0,2,,no_call,,no_call
+multiple_180,0 2 3 1,2,,no_call,,no_call
+multiple_181,0 3 1 2,1,,no_call,,no_call
+multiple_182,2 3 1 0,2,,no_call,,no_call
+multiple_183,0 1 2,2,,no_call,,no_call
+multiple_184,1 0 2,0,,no_call,,no_call
+multiple_185,0 1,1,,no_call,,no_call
+multiple_186,1 0,1,,no_call,,no_call
+multiple_187,1 0 2 3,2,,no_call,,no_call
+multiple_188,1 3 2 0,2,,no_call,,no_call
+multiple_189,0 1,1,,no_call,,no_call
+multiple_190,0 1 2,2,,no_call,,no_call
+multiple_191,0 1 2 3,3,,no_call,,no_call
+multiple_192,2 0 1,1,,no_call,,no_call
+multiple_193,0 2 3 1,2,,no_call,,no_call
+multiple_194,2 3 0 1,0,,no_call,,no_call
+multiple_195,2 0 1,0,,no_call,,no_call
+multiple_196,2 0 1 3,3,,no_call,,no_call
+multiple_197,0 3 2 1,2,,no_call,,no_call
+multiple_198,1 3 0 2,2,,no_call,,no_call
+multiple_199,1 0,1,,no_call,,no_call

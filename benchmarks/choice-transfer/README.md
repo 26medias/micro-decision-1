@@ -1,5 +1,7 @@
 # How well do the Needle Choice models transfer?
 
+The [original Needle 3 benchmark](stock/README.md) compares the unmodified checkpoint with both trained Choice heads on these same cases. It also tests native function selection on BFCL.
+
 ## Full-depth compact versus six-layer tiny
 
 The 37.97 MB bundle's 20-layer backbone and fitted Choice head answered 523 of 2,021 cases correctly (25.88%). The six-layer model answered 516 (25.53%). We checked that source IDs, candidate permutations, gold labels, token counts, eligibility and lexical predictions matched on every paired row.
