@@ -28,6 +28,8 @@ Sizes use decimal MB. JAX expands weights to float32 in memory. The parameter co
 
 **Experimental 11.75 MB bundle.** The six-layer Needle 3 build includes all three decision heads and has 33.22M parameters per task. On the full test sets it scores 80.55% on Banking77, 86.07% on CLINC150, and 61.79% on eligible Open-Jev Choice. [Try the tiny model and reproduce the size experiment](TINY.md).
 
+**Banking-only microcontroller experiment.** A 680 KB int8 student scored 89.51% on Banking77. The same architecture trained on labels alone scored 89.94%. [Try the student and C runner](benchmarks/distillation/README.md).
+
 ## Compact Needle vs TypeSafe Jev
 
 On **582 paired test requests**, compact Needle answered seven more banking requests correctly. Jev 1.14.0 answered thirteen more assistant requests and sixteen more Open-Jev questions correctly. Local Needle had lower median latency on all three tasks.
