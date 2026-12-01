@@ -27,4 +27,32 @@ Train two 128-dimensional projections. Use their scaled dot product to score eac
 
 First train the head with the backbone frozen. Then compare it with a head trained jointly with LoRA.
 Use the calibration split for temperature fitting. Report accuracy and Brier score on the test and OOD splits.
-The repository currently includes the data loader and audit. [Cactus source](https://github.com/cactus-compute/cactus/tree/f16bf49d96925a636cfc296c6512a4cc7f08836f)
+The frozen-backbone trainer uses the Cactus stack output before vocabulary projection. [Cactus source](https://github.com/cactus-compute/cactus/tree/f16bf49d96925a636cfc296c6512a4cc7f08836f)
+
+## Train the frozen head on CUDA
+
+From the repository root, install the pinned Cactus implementation and download the Needle 3 training weights.
+
+```bash
+uv venv --python 3.12 .venv
+uv pip install 'cactus-compute[train,gpu] @ git+https://github.com/cactus-compute/cactus.git@f16bf49d96925a636cfc296c6512a4cc7f08836f'
+mkdir -p checkpoints
+curl -fL https://huggingface.co/Cactus-Compute/needle3/resolve/c95d25b4efa1e9601e785d92438e4ade0dbddbf8/checkpoints/needle3.safetensors -o checkpoints/needle3.safetensors
+export XLA_PYTHON_CLIENT_PREALLOCATE=false
+.venv/bin/python -m needle_decision.train
+.venv/bin/python -m needle_decision.predict 'The customer reports a duplicate charge.' 'Which team handles this?' billing shipping returns
+```
+
+The trainer samples at most 5,000 eligible training rows with seed 42.
+It keeps complete inputs up to 256 tokens and 2 through 8 options.
+It shuffles options once per row and caches the hidden states in memory.
+The checkpoint at `runs/frozen/head.npz` contains the projections from the epoch with the lowest validation loss.
+Inference also requires the base weights and tokenizer.
+Accuracy counts any option tied for highest target probability as correct.
+Brier score is the mean sum of squared differences from the supplied target distribution.
+
+### First local run
+
+The RTX 3080 trained on 5,000 examples for 10 epochs. Epoch 10 had the lowest validation loss (1.15455).
+On 600 eligible validation rows the head reached 51.83% accuracy and a Brier score of 0.47288.
+Uniform random selection has expected accuracy of 47.26% under the same tie rule. Uniform probabilities score 0.47454 on Brier.
