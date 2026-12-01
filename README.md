@@ -1,24 +1,40 @@
-# Needle Decision
+<p align="center">
+  <img src="docs/images/switchyard.webp" width="100%" alt="A miniature mail sorter uses a compass needle to send an envelope down one of three tracks.">
+</p>
 
-A local decision model that reads a request, scores the options you supply, and returns a choice with a probability for each candidate. Three trained heads share one frozen [Cactus Needle 3 backbone](https://huggingface.co/Cactus-Compute/needle3).
+<h1 align="center">Needle Decision</h1>
 
-**37.97 MB unpacked** · **3 task heads** · **35.84 MB ZIP**
+<p align="center"><strong>Give a sentence somewhere to go.</strong><br>
+A local model that picks from your list and gives every option a score.</p>
 
-[Quickstart](#quickstart) · [Model card](#model-card) · [Test results](#test-results) · [Benchmarks](benchmarks/stock-needle3/README.md) · [Experiment journal](JOURNAL.md)
+<p align="center">
+  <img alt="Backbone: Cactus Needle 3" src="https://img.shields.io/badge/backbone-Needle_3-246862?style=flat-square">
+  <img alt="Unpacked bundle: 37.97 MB" src="https://img.shields.io/badge/unpacked-37.97_MB-d4613b?style=flat-square">
+  <img alt="Runtime: Python and JAX" src="https://img.shields.io/badge/runtime-Python_%2B_JAX-374956?style=flat-square">
+</p>
 
-## What it does
+<p align="center"><a href="#try-it-locally"><strong>Try it locally</strong></a> · <a href="#test-results">See the scores</a> · <a href="#model-card">Read the model card</a></p>
 
-> “My card has still not arrived” → **`card_arrival`** from 77 banking intents.
->
-> “Will it rain tomorrow?” → **`weather`** from 150 assistant intents.
+## The missing-card test
 
-Both examples ran locally from the extracted compact bundle. The CLI returns JSON with the winning label in `choice` and the scores in `probabilities`.
+Two customers mention a card. One is still waiting for the mail. The other has already paid for lunch twice. Where should their tickets go?
 
-## Quickstart
+| Message | Needle’s pick | Model score |
+|---|---|---:|
+| “My card has still not arrived” | `card_arrival` | 99.99% |
+| “My card arrived but I have been billed twice for lunch” | `transaction_charged_twice` | 93.31% |
 
-From the repository root, install the tested Python 3.12 CUDA environment and fetch the pinned backbone. The compact heads are included in the repository.
+These are two runs of the compact banking head with the same three choices. The third was `lost_or_stolen_card`. Your app gets the winning label and a JSON object with all three probabilities.
+
+The bundle has three heads to play with. **Banking77** routes support tickets across 77 intents. **CLINC150** handles 150 everyday assistant intents, including weather requests. **Open-Jev Choice** lets you write your own question and supply two to eight answers. All three share one copy of Needle 3 and run locally after setup.
+
+## Try it locally
+
+Clone the repo and install the tested Python 3.12 CUDA environment. The three compact heads come with the checkout.
 
 ```bash
+git clone https://github.com/26medias/needle-decision.git
+cd needle-decision
 uv venv --python 3.12 .venv
 uv pip install 'cactus-compute[train,gpu] @ git+https://github.com/cactus-compute/cactus.git@f16bf49d96925a636cfc296c6512a4cc7f08836f'
 
@@ -28,25 +44,12 @@ curl -fL "$base/needle3.cact" -o checkpoints/needle3.cact
 curl -fL "$base/tokenizer/tokenizer.model" -o checkpoints/tokenizer.model
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
 
-.venv/bin/python -m needle_decision.route models/compact/banking77.npz 'My card has still not arrived'
+.venv/bin/python -m needle_decision.route models/compact/banking77.npz \
+  'My card has still not arrived' \
+  card_arrival transaction_charged_twice lost_or_stolen_card
 ```
 
-Use `models/compact/clinc150.npz` for general assistant intents. The routing command defaults to the head’s complete catalog. Append candidate names to score a shorter list. For a portable copy, the [packaging guide](COMPACT.md) builds an offline bundle with the tokenizer, weights, heads, and inference code.
-
-## Model card
-
-| Property | Compact release |
-|---|---|
-| Backbone | Full-depth, 20-layer Needle 3. All heads share the original 35.34 MB quantized Cactus archive. |
-| Trainable weights | Two 768 × 128 projections per head, totaling 196,608 learned parameters. The backbone stays frozen. |
-| Intent routing | Banking77 and CLINC150 each have a supervised head. It encodes the request and intent names independently, pools their token states, and scores each pair by scaled dot product. |
-| General choice | The Open-Jev head reads the state, question, and options together. It compares each option’s hidden state with the final decision marker. It accepts 2–8 options and up to 256 encoded tokens. |
-| Runtime | Python and JAX. The loader expands the quantized backbone into float32 arrays in memory. The bundle size measures files on disk and excludes runtime dependencies. |
-| Intended use | Local routing among familiar intents. The Open-Jev head is an experimental option for short, single-choice questions. |
-
-**Limits.** Routing accuracy measures new utterances from the training catalogs. Transfer to unseen intents and rejection of out-of-scope requests remain unverified. Scores come from softmax and have no fitted temperature calibration. The compact Open-Jev head selected Tuesday when the prompt explicitly said the shop opened Monday. [Experiment journal](JOURNAL.md)
-
-**Provenance.** The Cactus backbone carries the Apache 2.0 license. Banking77 and CLINC150 come from their original dataset repositories. The Open-Jev release marks its generated material CC0 and documents separate terms for upstream wording. [Backbone license](https://huggingface.co/Cactus-Compute/needle3/blob/c95d25b4efa1e9601e785d92438e4ade0dbddbf8/LICENSE) · [Banking77](https://github.com/PolyAI-LDN/task-specific-datasets/tree/master/banking_data) · [CLINC150](https://github.com/clinc/oos-eval) · [Open-Jev data card](https://huggingface.co/datasets/ZefanCai/Open-Jev)
+Try the lunch ticket next. Then drop the three labels to let the model choose from all 77. Use `models/compact/clinc150.npz` for general assistant intents. For a portable copy, the [packaging guide](COMPACT.md) builds an offline bundle with the tokenizer, weights, heads, and inference code.
 
 ## Test results
 
@@ -72,9 +75,24 @@ These are **warm median latencies for the earlier FP16 decision heads**. Compact
 
 Stock routing used one native tool per intent. Stock Open-Jev used one enumerated choice tool. The [benchmark report](benchmarks/stock-needle3/README.md) includes paired accuracy, p95 latency, confidence filtering, and per-request predictions.
 
+## Model card
+
+| Property | Compact release |
+|---|---|
+| Backbone | Full-depth, 20-layer Needle 3. All heads share the original 35.34 MB quantized Cactus archive. |
+| Trainable weights | Two 768 × 128 projections per head, totaling 196,608 learned parameters. The backbone stays frozen. |
+| Intent routing | Banking77 and CLINC150 each have a supervised head. It encodes the request and intent names independently, pools their token states, and scores each pair by scaled dot product. |
+| General choice | The Open-Jev head reads the state, question, and options together. It compares each option’s hidden state with the final decision marker. It accepts 2–8 options and up to 256 encoded tokens. |
+| Runtime | Python and JAX. The loader expands the quantized backbone into float32 arrays in memory. The bundle size measures files on disk and excludes runtime dependencies. |
+| Intended use | Local routing among familiar intents. The Open-Jev head is an experimental option for short, single-choice questions. |
+
+**Limits.** Routing accuracy measures new utterances from the training catalogs. Transfer to unseen intents and rejection of out-of-scope requests remain unverified. Scores come from softmax and have no fitted temperature calibration. The compact Open-Jev head selected Tuesday when the prompt explicitly said the shop opened Monday. [Experiment journal](JOURNAL.md)
+
+**Provenance.** The Cactus backbone carries the Apache 2.0 license. Banking77 and CLINC150 come from their original dataset repositories. The Open-Jev release marks its generated material CC0 and documents separate terms for upstream wording. [Backbone license](https://huggingface.co/Cactus-Compute/needle3/blob/c95d25b4efa1e9601e785d92438e4ade0dbddbf8/LICENSE) · [Banking77](https://github.com/PolyAI-LDN/task-specific-datasets/tree/master/banking_data) · [CLINC150](https://github.com/clinc/oos-eval) · [Open-Jev data card](https://huggingface.co/datasets/ZefanCai/Open-Jev)
+
 ## Reproduce the compact training runs
 
-After the quickstart, fetch the pinned datasets and train the heads on the local GPU.
+After setup, fetch the pinned datasets and train the heads on the local GPU.
 
 ```bash
 bash scripts/download_intents.sh
