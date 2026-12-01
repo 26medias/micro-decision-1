@@ -2,21 +2,24 @@
 
 from pathlib import Path
 from random import Random
+import argparse
 import json
 import jax
 import numpy as np
 import optax
 from cactus.model.architecture import SimpleAttentionNetwork
-from cactus.model.run import load_checkpoint
-from cactus.model.tokenizer import get_tokenizer
+from .backbone import decision_tokenizer, load_backbone
 from .train import extractor, features, logits, loss
 
 
 def main():
-    p, c = load_checkpoint("checkpoints/needle3.safetensors")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--compact", action="store_true")
+    args = parser.parse_args()
+    p, c = load_backbone(args.compact)
     c.dtype = "float32"
     p = jax.device_put(jax.tree.map(lambda v: np.asarray(v, np.float32), p))
-    tok = get_tokenizer(c.vocab_size)
+    tok = decision_tokenizer(c, args.compact)
     extract = extractor(SimpleAttentionNetwork(c))
 
     def load(split, count, seed):
@@ -55,9 +58,13 @@ def main():
         v = float(loss(head, *val))
         if v < best_loss:
             best, best_epoch, best_loss = head, epoch + 1, v
-    directory = Path("runs/standardized")
+    directory = Path(
+        "runs/compact/standardized" if args.compact else "runs/standardized"
+    )
     directory.mkdir(parents=True, exist_ok=True)
-    np.savez(directory / "head.npz", **best, means=means, scales=scales)
+    np.savez(
+        directory / "head.npz", **best, means=means, scales=scales, compact=args.compact
+    )
     results = {}
     for split, batch in [
         ("validation", val),

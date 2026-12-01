@@ -57,3 +57,13 @@ A fresh two-option smoke test exposed a failure. Given “A blue cube is on the 
 ## Stock Needle 3 benchmark
 
 Compared the untouched full-depth native archive with all three trained heads on 582 paired test requests. Stock used an enum selection tool, plus a second evaluation with one tool per intent. The trained heads improved accuracy on all three samples. Their warm CPU and GPU median latencies were lower than the stock native CPU medians. The current JAX weights plus a head occupy about 6.87 times the disk space of the quantized stock archive. See the [paired results, p95 latencies and raw predictions](benchmarks/stock-needle3/README.md).
+
+## Compact weights
+
+Target a 50,000,000-byte unpacked model budget. Reuse the original full-depth 35,335,380-byte Needle 3 archive and decode its quantized tensors with the pinned upstream reader. Convert native tensor layouts back to the JAX stack in memory. Refit all three heads on the resulting frozen features using the previous training and validation procedure. Quantization can change those features, particularly their training-set normalization statistics.
+
+The loader restored every expected backbone tensor with the same shape as the FP16 reference. It skips the stock confidence head, which the trained decision heads do not use. The bundle includes a local tokenizer. A packaging check rejects bundles over the decimal size limit. JAX still expands the weights in memory.
+
+The final ZIP is 35,841,747 bytes. Its extracted files total 37,971,111 bytes. Banking77 reached 81.46% on 3,080 held-out examples, CLINC150 reached 86.29% on 4,500, and Open-Jev reached 63.21% on 1,060. The corresponding FP16 results were 81.30%, 86.20% and 61.98%.
+
+All three normal inference commands loaded from a clean extracted bundle with the Hugging Face Hub offline and no FP16 checkpoint. Banking77 returned card_arrival from 77 options, and CLINC150 returned weather from 150. The Open-Jev head produced a valid distribution but chose Tuesday for a shop explicitly opening Monday.

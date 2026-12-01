@@ -16,8 +16,8 @@ def main():
     parser.add_argument("prompt")
     parser.add_argument("options", nargs="*")
     args = parser.parse_args()
-    encode = encoder()
     with np.load(args.head) as head:
+        encode = encoder(compact=bool(head.get("compact", False)))
         names = args.options or head["names"].tolist()
         if not args.prompt.strip() or any(not name.strip() for name in names):
             parser.error("Supply nonempty text")

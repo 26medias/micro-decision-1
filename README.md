@@ -10,7 +10,7 @@ Needle Decision selects an option and returns a probability for every candidate.
 
 The routing heads encode the utterance and candidate names independently, then score candidates by dot product. The Open-Jev head reads the state, question, and options together. Both approaches score the supplied options directly without generating answer tokens.
 
-Each committed head is under 1 MiB. Inference also loads the 231 MiB Needle checkpoint and its tokenizer. The [stock Needle comparison](benchmarks/stock-needle3/README.md) reports paired test accuracy, warm latency on CPU and GPU, and model weight sizes.
+The [compact release](COMPACT.md) shares one 35.34 MB Cactus archive across three retrained heads. The original heads listed above use the 231 MiB FP16 checkpoint. The [stock Needle comparison](benchmarks/stock-needle3/README.md) reports paired test accuracy, warm latency on CPU and GPU, and model weight sizes.
 
 After installing the CUDA environment and downloading the backbone as shown below, try a committed head.
 

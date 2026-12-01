@@ -6,8 +6,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 from cactus.model.architecture import SimpleAttentionNetwork
-from cactus.model.run import load_checkpoint
-from cactus.model.tokenizer import get_tokenizer
+from .backbone import decision_tokenizer, load_backbone
 
 from .train import encode, extractor, logits
 
@@ -21,9 +20,11 @@ def main():
     args = parser.parse_args()
     if not 2 <= len(args.options) <= 8:
         parser.error("Supply 2 through 8 options")
-    params, config = load_checkpoint("checkpoints/needle3.safetensors")
+    with np.load(args.head) as head:
+        compact = bool(head.get("compact", False))
+        params, config = load_backbone(compact)
     config.dtype = "float32"
-    ids, ends = encode(get_tokenizer(config.vocab_size), args.state, args.question, args.options)
+    ids, ends = encode(decision_tokenizer(config, compact), args.state, args.question, args.options)
     if len(ids) > 256:
         parser.error("Encoded input exceeds the training limit of 256 tokens")
     params = jax.tree.map(lambda v: jnp.asarray(v, jnp.float32), params)
