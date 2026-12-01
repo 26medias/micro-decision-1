@@ -1,87 +1,87 @@
 # Needle Decision
 
-Needle Decision selects an option and returns a probability for every candidate. It uses the full pretrained Needle 3 backbone with a separately trained scoring head. The backbone weights are frozen.
+A local decision model that reads a request, scores the options you supply, and returns a choice with a probability for each candidate. Three trained heads share one frozen [Cactus Needle 3 backbone](https://huggingface.co/Cactus-Compute/needle3).
 
-| Trained head | Held-out task | Test accuracy |
-|---|---|---:|
-| [Banking77](models/banking77.npz) | Route among 77 known intents, 3,080 utterances | 81.30% |
-| [CLINC150](models/clinc150.npz) | Route among 150 known intents, 4,500 in-scope utterances | 86.20% |
-| [Open-Jev](models/standardized.npz) | Choose among 2–8 options, 1,060 test examples within 256 tokens | 61.98% |
+**37.97 MB unpacked** · **3 task heads** · **35.84 MB ZIP**
 
-The routing heads encode the utterance and candidate names independently, then score candidates by dot product. The Open-Jev head reads the state, question, and options together. Both approaches score the supplied options directly without generating answer tokens.
+[Quickstart](#quickstart) · [Model card](#model-card) · [Test results](#test-results) · [Benchmarks](benchmarks/stock-needle3/README.md) · [Experiment journal](JOURNAL.md)
 
-The [compact release](COMPACT.md) shares one 35.34 MB Cactus archive across three retrained heads. The original heads listed above use the 231 MiB FP16 checkpoint. The [stock Needle comparison](benchmarks/stock-needle3/README.md) reports paired test accuracy, warm latency on CPU and GPU, and model weight sizes.
+## What it does
 
-After installing the CUDA environment and downloading the backbone as shown below, try a committed head.
+> “My card has still not arrived” → **`card_arrival`** from 77 banking intents.
+>
+> “Will it rain tomorrow?” → **`weather`** from 150 assistant intents.
 
-```bash
-.venv/bin/python -m needle_decision.route models/banking77.npz 'My card has still not arrived'
-```
+Both examples ran locally from the extracted compact bundle. The CLI returns JSON with the winning label in `choice` and the scores in `probabilities`.
 
-## Data
+## Quickstart
 
-Run these commands from the repository root with Bash, curl, gzip, and Python 3.10 or newer.
-
-```bash
-./scripts/download_data.sh
-python -m needle_decision.data
-```
-
-The script downloads all five splits of Open-Jev's `release-v2-redistributable` at a fixed revision.
-The loader streams Choice rows. It preserves each option's target probability when shuffling.
-The audit checks target distributions and group overlap across splits.
-
-The dataset card marks original generated content CC0.
-It excludes upstream material from that dedication and flags some TypeSafe wording with an unverified license.
-The download includes the dataset card and third-party notices. [Open-Jev release](https://huggingface.co/datasets/ZefanCai/Open-Jev/tree/c67699e13d0ae25e35b77165a4b6b079bedc8aba)
-
-## Model
-
-Use the full Needle 3 backbone for the first experiment.
-Read each option's hidden state and the final decision marker before the vocabulary projection.
-Train two 128-dimensional projections. Use their scaled dot product to score each option.
-
-The completed runs trained only the scoring heads. LoRA, temperature calibration, and OOD evaluation remain future experiments.
-The frozen-backbone trainer uses the Cactus stack output before vocabulary projection. [Cactus source](https://github.com/cactus-compute/cactus/tree/f16bf49d96925a636cfc296c6512a4cc7f08836f)
-
-## Train the frozen head on CUDA
-
-From the repository root, install the pinned Cactus implementation and download the Needle 3 training weights.
+From the repository root, install the tested Python 3.12 CUDA environment and fetch the pinned backbone. The compact heads are included in the repository.
 
 ```bash
 uv venv --python 3.12 .venv
 uv pip install 'cactus-compute[train,gpu] @ git+https://github.com/cactus-compute/cactus.git@f16bf49d96925a636cfc296c6512a4cc7f08836f'
+
 mkdir -p checkpoints
-curl -fL https://huggingface.co/Cactus-Compute/needle3/resolve/c95d25b4efa1e9601e785d92438e4ade0dbddbf8/checkpoints/needle3.safetensors -o checkpoints/needle3.safetensors
+base=https://huggingface.co/Cactus-Compute/needle3/resolve/c95d25b4efa1e9601e785d92438e4ade0dbddbf8
+curl -fL "$base/needle3.cact" -o checkpoints/needle3.cact
+curl -fL "$base/tokenizer/tokenizer.model" -o checkpoints/tokenizer.model
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
-.venv/bin/python -m needle_decision.train
-.venv/bin/python -m needle_decision.predict 'The customer reports a duplicate charge.' 'Which team handles this?' billing shipping returns
+
+.venv/bin/python -m needle_decision.route models/compact/banking77.npz 'My card has still not arrived'
 ```
 
-The trainer samples at most 5,000 eligible training rows with seed 42.
-It keeps complete inputs up to 256 tokens and 2 through 8 options.
-It shuffles options once per row and caches the hidden states in memory.
-The checkpoint at `runs/frozen/head.npz` contains the projections from the epoch with the lowest validation loss.
-Inference also requires the base weights and tokenizer.
-Accuracy counts any option tied for highest target probability as correct.
-Brier score is the mean sum of squared differences from the supplied target distribution.
+Use `models/compact/clinc150.npz` for general assistant intents. The routing command defaults to the head’s complete catalog. Append candidate names to score a shorter list. For a portable copy, the [packaging guide](COMPACT.md) builds an offline bundle with the tokenizer, weights, heads, and inference code.
 
-### First local run
+## Model card
 
-The RTX 3080 trained on 5,000 examples for 10 epochs. Epoch 10 had the lowest validation loss (1.15455).
-On 600 eligible validation rows the head reached 51.83% accuracy and a Brier score of 0.47288.
-Uniform random selection has expected accuracy of 47.26% under the same tie rule. Uniform probabilities score 0.47454 on Brier.
+| Property | Compact release |
+|---|---|
+| Backbone | Full-depth, 20-layer Needle 3. All heads share the original 35.34 MB quantized Cactus archive. |
+| Trainable weights | Two 768 × 128 projections per head, totaling 196,608 learned parameters. The backbone stays frozen. |
+| Intent routing | Banking77 and CLINC150 each have a supervised head. It encodes the request and intent names independently, pools their token states, and scores each pair by scaled dot product. |
+| General choice | The Open-Jev head reads the state, question, and options together. It compares each option’s hidden state with the final decision marker. It accepts 2–8 options and up to 256 encoded tokens. |
+| Runtime | Python and JAX. The loader expands the quantized backbone into float32 arrays in memory. The bundle size measures files on disk and excludes runtime dependencies. |
+| Intended use | Local routing among familiar intents. The Open-Jev head is an experimental option for short, single-choice questions. |
 
-## Intent routing experiments
+**Limits.** Routing accuracy measures new utterances from the training catalogs. Transfer to unseen intents and rejection of out-of-scope requests remain unverified. Scores come from softmax and have no fitted temperature calibration. The compact Open-Jev head selected Tuesday when the prompt explicitly said the shop opened Monday. [Experiment journal](JOURNAL.md)
 
-See [the experiment journal](JOURNAL.md) for the hypotheses, published methods, splits, accuracy and input-length analysis.
+**Provenance.** The Cactus backbone carries the Apache 2.0 license. Banking77 and CLINC150 come from their original dataset repositories. The Open-Jev release marks its generated material CC0 and documents separate terms for upstream wording. [Backbone license](https://huggingface.co/Cactus-Compute/needle3/blob/c95d25b4efa1e9601e785d92438e4ade0dbddbf8/LICENSE) · [Banking77](https://github.com/PolyAI-LDN/task-specific-datasets/tree/master/banking_data) · [CLINC150](https://github.com/clinc/oos-eval) · [Open-Jev data card](https://huggingface.co/datasets/ZefanCai/Open-Jev)
+
+## Test results
+
+Each compact head was refitted on features from the quantized backbone. Both columns use the same held-out examples.
+
+| Task and candidate set | Test examples | FP16 accuracy | Compact accuracy |
+|---|---:|---:|---:|
+| [Banking77](models/compact/banking77.npz) · all 77 intents | 3,080 | 81.30% | **81.46%** |
+| [CLINC150](models/compact/clinc150.npz) · all 150 in-scope intents | 4,500 | 86.20% | **86.29%** |
+| [Open-Jev Choice](models/compact/standardized.npz) · eligible short inputs | 1,060 | 61.98% | **63.21%** |
+
+For Open-Jev, a selection counts as correct when its target probability is tied for highest or is the sole maximum. The [journal](JOURNAL.md) also reports how accuracy changes with prompt length and candidate count.
+
+### Inference speed
+
+These are **warm median latencies for the earlier FP16 decision heads**. Compact-release latency remains unmeasured. Each request ran at batch size one on an Intel Core i9-14900K workstation with an RTX 3080. The routing benchmark cached the fixed catalog’s candidate vectors.
+
+| Paired test sample | Requests | Stock Needle 3 CPU | Decision head CPU | Decision head RTX 3080 |
+|---|---:|---:|---:|---:|
+| Banking77 | 154 | 219.2 ms | 34.9 ms | 4.6 ms |
+| CLINC150 | 300 | 185.7 ms | 84.3 ms | 31.0 ms |
+| Open-Jev | 128 | 419.8 ms | 135.1 ms | 6.7 ms |
+
+Stock routing used one native tool per intent. Stock Open-Jev used one enumerated choice tool. The [benchmark report](benchmarks/stock-needle3/README.md) includes paired accuracy, p95 latency, confidence filtering, and per-request predictions.
+
+## Reproduce the compact training runs
+
+After the quickstart, fetch the pinned datasets and train the heads on the local GPU.
 
 ```bash
 bash scripts/download_intents.sh
-export XLA_PYTHON_CLIENT_PREALLOCATE=false
-.venv/bin/python -m needle_decision.intent
-.venv/bin/python -m needle_decision.route runs/banking77/head.npz 'My card has still not arrived'
-.venv/bin/python -m needle_decision.standardized
+bash scripts/download_data.sh
+.venv/bin/python -m needle_decision.data
+.venv/bin/python -m needle_decision.intent --compact
+.venv/bin/python -m needle_decision.standardized --compact
 ```
 
-The intent trainer writes one head per dataset and a CSV of test outcomes for each catalog size. The routing command uses the saved catalog by default. Append candidate names to score a supplied list. The standardized Open-Jev checkpoint works with the original prediction command via `--head runs/standardized/head.npz`.
+Training writes checkpoints and evaluation summaries to `runs/compact/`. The Open-Jev run uses 5,000 eligible training examples and selects the epoch by validation loss. See the [compact release guide](COMPACT.md) for packaging and the [experiment journal](JOURNAL.md) for the original frozen-head baseline, dataset splits, and training decisions.
