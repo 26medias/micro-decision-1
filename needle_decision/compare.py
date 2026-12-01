@@ -11,7 +11,7 @@ import jax.numpy as jnp
 import numpy as np
 from cactus import Cactus
 from cactus.model.architecture import SimpleAttentionNetwork
-from cactus.model.run import load_checkpoint
+from .backbone import load_backbone
 from cactus.model.tokenizer import get_tokenizer
 from .data import iter_choices
 from .intent import datasets, encoder, scores
@@ -80,19 +80,26 @@ def cases(tok):
     yield "standardized", rng.sample(rows, 128)
 
 
-def trained(name, options, tok):
-    h = dict(np.load(f"models/{name}.npz"))
+def trained(name, options, tok, *, compact=False, probabilities=False):
+    directory = Path("models/compact" if compact else "models")
+    h = dict(np.load(directory / f"{name}.npz"))
+
+    def readout(raw, names):
+        values = raw[0, :len(names)]
+        if probabilities:
+            return np.asarray(jax.nn.softmax(values))
+        return names[int(jnp.argmax(values))]
     if name != "standardized":
-        embed = encoder(batch_size=1)
+        embed = encoder(batch_size=1, compact=compact)
         vec, _ = embed([s.replace("_", " ") for s in options])
         keys = (vec - h["option_mean"]) / h["option_scale"]
 
         def decide(text, question, names):
             v, _ = embed([text])
-            return names[int(jnp.argmax(scores(h, (v - h["mean"]) / h["scale"], keys)))]
+            return readout(scores(h, (v - h["mean"]) / h["scale"], keys), names)
 
         return decide
-    p, c = load_checkpoint("checkpoints/needle3.safetensors")
+    p, c = load_backbone(compact)
     c.dtype = "float32"
     p = jax.device_put(jax.tree.map(lambda v: np.asarray(v, np.float32), p))
     extract = extractor(SimpleAttentionNetwork(c))
@@ -106,7 +113,7 @@ def trained(name, options, tok):
         positions[0, : len(ends)] = ends
         v = (extract(p, tokens, positions) - h["means"]) / h["scales"]
         mask = jnp.arange(8)[None, :] < len(names)
-        return names[int(jnp.argmax(logits(h, v, mask)))]
+        return readout(logits(h, v, mask), names)
 
     return decide
 

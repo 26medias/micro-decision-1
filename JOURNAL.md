@@ -67,3 +67,7 @@ The loader restored every expected backbone tensor with the same shape as the FP
 The final ZIP is 35,841,747 bytes. Its extracted files total 37,971,111 bytes. Banking77 reached 81.46% on 3,080 held-out examples, CLINC150 reached 86.29% on 4,500, and Open-Jev reached 63.21% on 1,060. The corresponding FP16 results were 81.30%, 86.20% and 61.98%.
 
 All three normal inference commands loaded from a clean extracted bundle with the Hugging Face Hub offline and no FP16 checkpoint. Banking77 returned card_arrival from 77 options, and CLINC150 returned weather from 150. The Open-Jev head produced a valid distribution but chose Tuesday for a shop explicitly opening Monday.
+
+## Hosted Jev comparison
+
+Both engines completed all 582 paired cases. See [accuracy, Brier score, latency and per-case records](benchmarks/jev/README.md).
