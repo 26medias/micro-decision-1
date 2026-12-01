@@ -1,4 +1,4 @@
-# Needle Decision experiment journal
+# micro-decision-1 experiment journal
 
 ## Starting point
 

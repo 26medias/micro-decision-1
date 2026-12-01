@@ -1,4 +1,4 @@
-# How well do the Needle Choice models transfer?
+# How well do the micro-decision-1 Choice heads transfer?
 
 The [original Needle 3 benchmark](stock/README.md) compares the unmodified checkpoint with both trained Choice heads on these same cases. It also tests native function selection on BFCL.
 
@@ -52,7 +52,7 @@ Run from the project root with the pinned Cactus environment in the project READ
 ```bash
 uv pip install --python .venv/bin/python pyarrow==26.0.1
 bash scripts/download_choice_transfer.sh
-OPENBLAS_NUM_THREADS=1 XLA_PYTHON_CLIENT_PREALLOCATE=false .venv/bin/python -m needle_decision.choice_transfer
+OPENBLAS_NUM_THREADS=1 XLA_PYTHON_CLIENT_PREALLOCATE=false .venv/bin/python -m micro_decision.choice_transfer
 ```
 
 For the full-depth run, fetch the pinned archive as described in [the compact guide](../../COMPACT.md) and repeat the evaluation with `--model compact`. This writes the full-depth CSVs under `compact/`. The full-depth Choice head SHA-256 is `f40941ea636c599ef66f6ea86faa222f4d9463cb6582f993bfb5bd624ae0b5f6`.

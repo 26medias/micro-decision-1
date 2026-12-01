@@ -1,6 +1,6 @@
-# How Needle Decision turns a sentence into a choice
+# How micro-decision-1 turns a sentence into a choice
 
-“My card arrived but I have been billed twice for lunch.” Both *card* and *arrived* sound like `card_arrival`. Yet the compact banking model chose `transaction_charged_twice` with a score of 93.31% when given those two options and `lost_or_stolen_card`. How can a model learn that distinction with less than a megabyte of task-specific weights? [Run the example](../README.md#the-missing-card-test)
+“My card arrived but I have been billed twice for lunch.” Both *card* and *arrived* sound like `card_arrival`. Yet the compact banking model chose `transaction_charged_twice` with a score of 93.23% when given those two options and `lost_or_stolen_card`. How can a model learn that distinction with less than a megabyte of task-specific weights? [Run the example](../README.md#see-it-decide)
 
 The work is split between a **backbone** and a **head**. The backbone is the pretrained, 20-layer Needle 3 network. It supplies a *hidden state*, a vector of 768 numbers, for each input token. In a causal network each token can incorporate evidence from earlier tokens. The hidden state for “twice” can therefore depend on “billed”. The head learns how to combine these features to score the available choices. We can inspect the scores and test their behavior. We cannot infer from this example which particular words or coordinates caused the decision.
 
@@ -22,9 +22,9 @@ flowchart TD
     J --> K["Winning label and all probabilities"]
 ```
 
-**Pooling** converts a variable-length sentence into a fixed-size vector. The router averages the final-layer states for the actual tokens. It excludes padding so that the same short message has the same mathematical representation when batched with longer messages. Although the average discards token positions, each state already carries context. Averaging the final states is therefore different from averaging isolated dictionary entries. [Encoder and pooling implementation](../needle_decision/intent.py)
+**Pooling** converts a variable-length sentence into a fixed-size vector. The router averages the final-layer states for the actual tokens. It excludes padding so that the same short message has the same mathematical representation when batched with longer messages. Although the average discards token positions, each state already carries context. Averaging the final states is therefore different from averaging isolated dictionary entries. [Encoder and pooling implementation](../micro_decision/intent.py)
 
-**Standardization** gives each coordinate a useful scale. For every message coordinate, subtract its training-set mean and divide by its training-set standard deviation, with a minimum divisor of $10^{-6}$. Do this separately for the catalog of label vectors. A short label such as “card arrival” can have quite different feature statistics from a sentence. Both sets of statistics travel with the head. A request containing just three labels still uses the saved catalog statistics. [Training](../needle_decision/intent.py) · [Inference](../needle_decision/route.py)
+**Standardization** gives each coordinate a useful scale. For every message coordinate, subtract its training-set mean and divide by its training-set standard deviation, with a minimum divisor of $10^{-6}$. Do this separately for the catalog of label vectors. A short label such as “card arrival” can have quite different feature statistics from a sentence. Both sets of statistics travel with the head. A request containing just three labels still uses the saved catalog statistics. [Training](../micro_decision/intent.py) · [Inference](../micro_decision/route.py)
 
 **Projection** is where supervision enters. Let $x$ be the standardized message vector and $u_i$ the standardized vector of option $i$. Two learned matrices produce a *query* and a *key*. Here those terms simply mean the vector asking for a match and the vector being matched.
 
@@ -51,7 +51,7 @@ flowchart LR
 
 Suppose the training label is `transaction_charged_twice` and the head assigns it probability 0.10. Its loss on that example is $-\ln(0.10)\approx2.30$. Raising the probability to 0.80 lowers the loss to about 0.22. For a candidate with predicted probability $p_i$ and target $y_i$, the gradient of this loss with respect to its logit is $p_i-y_i$. An over-scored wrong label gets a positive gradient, so gradient descent pushes its score down. This feedback teaches the projections which distinctions matter across many examples.
 
-Freezing the backbone makes its outputs reusable. The intent trainer encodes the utterances once and can run 40 head-training epochs over the cached features. It fits message normalization on training utterances only, updates the head from training labels, and uses validation loss to choose the checkpoint. At serving time the same independence lets a resident service cache a fixed catalog's vectors. The one-shot CLI also accepts fresh lists and computes their vectors on demand. [Trainer](../needle_decision/intent.py) · [Serving benchmark methodology](../benchmarks/stock-needle3/README.md)
+Freezing the backbone makes its outputs reusable. The intent trainer encodes the utterances once and can run 40 head-training epochs over the cached features. It fits message normalization on training utterances only, updates the head from training labels, and uses validation loss to choose the checkpoint. At serving time the same independence lets a resident service cache a fixed catalog's vectors. The one-shot CLI also accepts fresh lists and computes their vectors on demand. [Trainer](../micro_decision/intent.py) · [Serving benchmark methodology](../benchmarks/stock-needle3/README.md)
 
 ## Why the general Choice head reads the options together
 
@@ -69,15 +69,15 @@ flowchart TD
     G --> H["Softmax over real options"]
 ```
 
-The brackets in `[END]` and `[DECIDE]` are literal input text. The encoder records the **last token position** of each marker, so it also works when the existing tokenizer splits a marker into pieces. The last decision state can attend to all options. An early option state can see the state and question, plus only the options preceding it. That asymmetry makes order sensitivity possible. In the first frozen-head experiment, reversing the list changed 292 of 600 validation selections. The two-tower router scores every candidate independently, so reordering its list merely reorders the logits, apart from numerical effects and tie handling. [Choice serialization and extraction](../needle_decision/train.py) · [Experiment journal](../JOURNAL.md)
+The brackets in `[END]` and `[DECIDE]` are literal input text. The encoder records the **last token position** of each marker, so it also works when the existing tokenizer splits a marker into pieces. The last decision state can attend to all options. An early option state can see the state and question, plus only the options preceding it. That asymmetry makes order sensitivity possible. In the first frozen-head experiment, reversing the list changed 292 of 600 validation selections. The two-tower router scores every candidate independently, so reordering its list merely reorders the logits, apart from numerical effects and tie handling. [Choice serialization and extraction](../micro_decision/train.py) · [Experiment journal](../JOURNAL.md)
 
-Open-Jev supplies a target distribution for each row. If two candidates each receive half the target mass, soft-target cross-entropy rewards allocating probability to both. The loader shuffles options and their targets together. The trainer excludes padded slots before softmax and uses separate training statistics for the decision state and real option states. Accuracy credits a selection tied for the highest target probability. This measures a different skill from assigning a support ticket to one known department. [Data loader](../needle_decision/data.py) · [Standardized pointer-head trainer](../needle_decision/standardized.py)
+Open-Jev supplies a target distribution for each row. If two candidates each receive half the target mass, soft-target cross-entropy rewards allocating probability to both. The loader shuffles options and their targets together. The trainer excludes padded slots before softmax and uses separate training statistics for the decision state and real option states. Accuracy credits a selection tied for the highest target probability. This measures a different skill from assigning a support ticket to one known department. [Data loader](../micro_decision/data.py) · [Standardized pointer-head trainer](../micro_decision/standardized.py)
 
 ## How three models fit in 38 MB
 
-The large object is the backbone, and all three heads can share it. The original JAX path loads a 242,047,978-byte FP16 training checkpoint. The compact path starts with Cactus’s 35,335,380-byte full-depth archive. Quantization represents groups of weights with compact codes and scales. The loader decodes them, restores Needle’s tensor layout, and runs the backbone in JAX. We refit the heads and their normalization statistics on features from those decoded weights because quantization changes the feature values. [Backbone loader](../needle_decision/backbone.py)
+The large object is the backbone, and all three heads can share it. The original JAX path loads a 242,047,978-byte FP16 training checkpoint. The compact path starts with Cactus’s 35,335,380-byte full-depth archive. Quantization represents groups of weights with compact codes and scales. The loader decodes them, restores Needle’s tensor layout, and runs the backbone in JAX. We refit the heads and their normalization statistics on features from those decoded weights because quantization changes the feature values. [Backbone loader](../micro_decision/backbone.py)
 
-The resulting bundle totals **37,971,111 bytes unpacked**, including the tokenizer, three heads and inference code. That figure is a disk measurement. The loader expands weights into float32 arrays in memory. The published latency measurements used the earlier FP16-backed decision heads. Compact inference latency remains a separate measurement. [Packaging guide](../COMPACT.md) · [Latency results](../benchmarks/stock-needle3/README.md)
+The resulting bundle totals **37,971,627 bytes unpacked**, including the tokenizer, three heads and inference code. That figure is a disk measurement. The loader expands weights into float32 arrays in memory. The published latency measurements used the earlier FP16-backed decision heads. Compact inference latency remains a separate measurement. [Packaging guide](../COMPACT.md) · [Latency results](../benchmarks/stock-needle3/README.md)
 
 ## Where the explanation meets the evidence
 
@@ -97,9 +97,9 @@ After the [quickstart](../README.md#try-it-locally), run the lunch ticket twice.
 ```bash
 model=models/compact/banking77.npz
 message='My card arrived but I have been billed twice for lunch'
-.venv/bin/python -m needle_decision.route "$model" "$message" \
+.venv/bin/python -m micro_decision.route "$model" "$message" \
   card_arrival transaction_charged_twice lost_or_stolen_card
-.venv/bin/python -m needle_decision.route "$model" "$message" \
+.venv/bin/python -m micro_decision.route "$model" "$message" \
   card_arrival transaction_charged_twice
 ```
 

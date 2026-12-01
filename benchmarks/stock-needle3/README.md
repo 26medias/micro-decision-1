@@ -24,14 +24,14 @@ Use the CUDA environment, original data, and backbone checkpoint from the reposi
 
 ```bash
 curl -fL https://huggingface.co/Cactus-Compute/needle3/resolve/c95d25b4efa1e9601e785d92438e4ade0dbddbf8/needle3.cact -o checkpoints/needle3.cact
-CACTUS_TELEMETRY=0 .venv/bin/python -m needle_decision.compare stock
-JAX_PLATFORMS=cpu .venv/bin/python -m needle_decision.compare head
-XLA_PYTHON_CLIENT_PREALLOCATE=false .venv/bin/python -m needle_decision.compare head
+CACTUS_TELEMETRY=0 .venv/bin/python -m micro_decision.compare stock
+JAX_PLATFORMS=cpu .venv/bin/python -m micro_decision.compare head
+XLA_PYTHON_CLIENT_PREALLOCATE=false .venv/bin/python -m micro_decision.compare head
 ```
 
 The stock archive SHA-256 is `c9d915eca282ed42d1a09b143b592adb4cc6744ffe2d294adf5cfc5548170c38`.
 
-We also run the native tool-selection interface on the intent catalogs, with one zero-argument tool per intent. Each tool's description is its label with underscores replaced by spaces. This tests a second stock interface on the same examples. Reproduce it with `CACTUS_TELEMETRY=0 .venv/bin/python -m needle_decision.compare stock-tools`.
+We also run the native tool-selection interface on the intent catalogs, with one zero-argument tool per intent. Each tool's description is its label with underscores replaced by spaces. This tests a second stock interface on the same examples. Reproduce it with `CACTUS_TELEMETRY=0 .venv/bin/python -m micro_decision.compare stock-tools`.
 
 The intent benchmark reuses normalized option vectors. It still applies the scoring head's key projection in the timed path. Passing the explicit stock archive uses the Cactus Python SDK worker, so its wall times include the SDK call. The workstation had other processes running. Treat the measured latencies as local serving measurements. They do not isolate the effect of the architecture, quantization, runtime, or processor.
 

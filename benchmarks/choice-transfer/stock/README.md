@@ -33,6 +33,6 @@ In a separate test we gave Needle the original user request and the original fun
 Use the pinned environment and data downloads in the [paired benchmark](../README.md), plus the original archive from the [compact build guide](../../../COMPACT.md). Both commands verify the archived weights. Each process uses one native CPU thread.
 
 ```bash
-CACTUS_TELEMETRY=0 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m needle_decision.stock_transfer --workers 14
-CACTUS_TELEMETRY=0 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m needle_decision.stock_bfcl --workers 4
+CACTUS_TELEMETRY=0 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m micro_decision.stock_transfer --workers 14
+CACTUS_TELEMETRY=0 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m micro_decision.stock_bfcl --workers 4
 ```

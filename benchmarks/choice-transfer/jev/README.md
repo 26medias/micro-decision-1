@@ -1,4 +1,4 @@
-# Hosted Jev versus Needle on external decisions
+# Hosted Jev versus micro-decision-1 on external decisions
 
 Jev answered 1,855 of 2,021 primary-order cases correctly. All datasets used the previously recorded prompts, candidates, gold labels and permutations. Each case also ran with the candidates reversed. The pooled result weights datasets by their case counts.
 
@@ -21,5 +21,5 @@ These are public benchmarks. Training-data overlap for the hosted model is unkno
 Use the [transfer benchmark environment and dataset downloads](../README.md), export `JEV_API_KEY`, and run the command below from the project root. It resumes from completed requests in `runs/jev-transfer/`. A fresh run makes 4,042 successful hosted requests, apart from retries. Per-case CSV files include both predicted positions and HTTPS elapsed time in milliseconds for the successful attempt. Up to six requests share the network concurrently.
 
 ```bash
-.venv/bin/python -m needle_decision.jev_transfer
+.venv/bin/python -m micro_decision.jev_transfer
 ```

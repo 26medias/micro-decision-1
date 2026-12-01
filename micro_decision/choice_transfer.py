@@ -1,4 +1,4 @@
-"""Evaluate the frozen Needle Choice heads on external labeled decisions."""
+"""Evaluate the frozen micro-decision-1 Choice heads on external labeled decisions."""
 
 import argparse
 import csv

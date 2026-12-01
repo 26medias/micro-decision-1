@@ -1,4 +1,4 @@
-# Needle Decision under 14 MB
+# micro-decision-1 under 14 MB
 
 This experimental build starts with Cactus Needle 3. It retains six of the original twenty transformer blocks and one hashed n-gram embedding site. The frozen backbone has 33,019,944 parameters. Each task adds a 196,608-parameter decision head, for 33,216,552 parameters per model.
 
@@ -8,9 +8,9 @@ Install the Python 3.12 environment from the project README. From this branch or
 
 ```bash
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
-.venv/bin/python -m needle_decision.route models/tiny/banking77.npz 'My card has still not arrived'
-.venv/bin/python -m needle_decision.route models/tiny/clinc150.npz 'Will it rain tomorrow?'
-.venv/bin/python -m needle_decision.predict --head models/tiny/standardized.npz 'The shop opens Monday.' 'Which day?' Monday Tuesday
+.venv/bin/python -m micro_decision.route models/tiny/banking77.npz 'My card has still not arrived'
+.venv/bin/python -m micro_decision.route models/tiny/clinc150.npz 'Will it rain tomorrow?'
+.venv/bin/python -m micro_decision.predict --head models/tiny/standardized.npz 'The shop opens Monday.' 'Which day?' Monday Tuesday
 ```
 
 The size budget covers the backbone, three heads, tokenizer, inference code, this guide and the Needle license. Python and JAX are separate dependencies. Inference expands weights to float32. The target measures disk footprint. This build was tested on an RTX 3080.
@@ -30,15 +30,15 @@ Use the README data downloads and the pinned Cactus environment. Place the origi
 ```bash
 OPENBLAS_NUM_THREADS=1 JAX_PLATFORMS=cpu .venv/bin/python scripts/build_tiny.py
 export OPENBLAS_NUM_THREADS=1 XLA_PYTHON_CLIENT_PREALLOCATE=false
-.venv/bin/python -m needle_decision.intent --tiny
-.venv/bin/python -m needle_decision.standardized --tiny
+.venv/bin/python -m micro_decision.intent --tiny
+.venv/bin/python -m micro_decision.standardized --tiny
 for task in banking77 clinc150 standardized; do
   cp "runs/tiny/$task/head.npz" "models/tiny/$task.npz"
 done
 .venv/bin/python scripts/package_compact.py --tiny
 ```
 
-The final command also works directly with the fitted weights in this branch. It writes `runs/needle-decision-tiny.zip` and enforces a 14,000,000-byte unpacked budget. The modified backbone derives from Cactus Compute's Needle 3 and carries the included Apache 2.0 license.
+The final command also works directly with the fitted weights in this branch. It writes `runs/micro-decision-1-tiny.zip` and enforces a 14,000,000-byte unpacked budget. The modified backbone derives from Cactus Compute's Needle 3 and carries the included Apache 2.0 license.
 
 ## Held-out top-choice accuracy
 

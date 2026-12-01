@@ -15,8 +15,8 @@ We reused the teacher's split and duplicate filter, leaving 8,996 training examp
 From the repository root in the project environment:
 
 ```sh
-.venv/bin/python -m needle_decision.student 'My card has still not arrived'
-OPENBLAS_NUM_THREADS=1 XLA_PYTHON_CLIENT_PREALLOCATE=false .venv/bin/python -m needle_decision.distill
+.venv/bin/python -m micro_decision.student 'My card has still not arrived'
+OPENBLAS_NUM_THREADS=1 XLA_PYTHON_CLIENT_PREALLOCATE=false .venv/bin/python -m micro_decision.distill
 .venv/bin/python scripts/export_student.py models/distilled/banking77.npz runs/distill/student_weights.h
 cc -std=c99 -Os -DBANKING_CLI -Iruns/distill embedded/banking.c -lm -o runs/distill/banking
 echo 'Why was my transfer declined?' | runs/distill/banking

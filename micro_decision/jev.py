@@ -1,4 +1,4 @@
-"""Benchmark hosted Jev and compact Needle on the stock comparison sample."""
+"""Benchmark hosted Jev and compact micro-decision-1 on the stock comparison sample."""
 
 import argparse
 import json

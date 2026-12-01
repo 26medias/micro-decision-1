@@ -29,7 +29,7 @@ def main():
     for name in ("banking77", "clinc150", "standardized"):
         files[f"models/{variant}/{name}.npz"] = ROOT / f"models/{variant}/{name}.npz"
     for name in ("__init__", "backbone", "data", "intent", "route", "train", "predict"):
-        files[f"needle_decision/{name}.py"] = ROOT / f"needle_decision/{name}.py"
+        files[f"micro_decision/{name}.py"] = ROOT / f"micro_decision/{name}.py"
     for name, digest in {
         backbone: "58e65792a9de8231b1eea986dd9fddf03e0457c8b32447d45ee9cd59e77c947e" if args.tiny else "c9d915eca282ed42d1a09b143b592adb4cc6744ffe2d294adf5cfc5548170c38",
         "checkpoints/tokenizer.model": "97dfd5666620b19875deba9e55953d312364e7763bd08bee428b94f1b9491b25",
@@ -39,7 +39,7 @@ def main():
     total = sum(path.stat().st_size for path in files.values())
     if total > limit:
         raise ValueError(f"Unpacked bundle exceeds budget: {total:,} bytes")
-    output = ROOT / f"runs/needle-decision-{variant}.zip"
+    output = ROOT / f"runs/micro-decision-1-{variant}.zip"
     output.parent.mkdir(exist_ok=True)
     staging = output.with_suffix(".tmp")
     with ZipFile(staging, "w", compression=ZIP_DEFLATED) as archive:
