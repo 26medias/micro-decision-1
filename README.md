@@ -13,7 +13,19 @@ A local model that picks from your list and gives every option a score.</p>
   <img alt="Runtime: Python and JAX" src="https://img.shields.io/badge/runtime-Python_%2B_JAX-374956?style=flat-square">
 </p>
 
-<p align="center"><a href="#try-it-locally"><strong>Try it locally</strong></a> · <a href="#test-results">See the scores</a> · <a href="#model-card">Read the model card</a> · <a href="docs/architecture.md">Learn how it works</a></p>
+<p align="center"><a href="#try-it-locally"><strong>Try it locally</strong></a> · <a href="#compact-needle-vs-typesafe-jev"><strong>Needle vs Jev</strong></a> · <a href="#test-results">Full test results</a> · <a href="#model-card">Read the model card</a> · <a href="docs/architecture.md">Learn how it works</a></p>
+
+## Compact Needle vs TypeSafe Jev
+
+On **582 paired test requests**, compact Needle answered seven more banking requests correctly. Jev 1.14.0 answered thirteen more assistant requests and sixteen more Open-Jev questions correctly. Local Needle had lower median latency on all three tasks.
+
+| Task | Cases | Needle accuracy | Jev accuracy | Needle median | Jev median |
+|---|---:|---:|---:|---:|---:|
+| Banking77 · 77 intents | 154 | **77.9%** | 73.4% | 5.1 ms | 75.0 ms |
+| CLINC150 · 150 intents | 300 | 86.7% | **91.0%** | 33.9 ms | 83.0 ms |
+| Open-Jev Choice | 128 | 60.2% | **72.7%** | 6.8 ms | 75.3 ms |
+
+Needle used task-specific heads on a warmed-up RTX 3080. Jev received the same cases without demonstrations, and its latency includes the HTTPS round trip. [Full benchmark with Brier scores, p95 latency, and per-case records](benchmarks/jev/README.md).
 
 ## The missing-card test
 
@@ -65,7 +77,7 @@ For Open-Jev, a selection counts as correct when its target probability is tied 
 
 ### Inference speed
 
-These are **warm median latencies for the earlier FP16 decision heads**. Compact-release latency remains unmeasured. Each request ran at batch size one on an Intel Core i9-14900K workstation with an RTX 3080. The routing benchmark cached the fixed catalog’s candidate vectors.
+These are **warm median latencies for the earlier FP16 decision heads**. The [Jev comparison](#compact-needle-vs-typesafe-jev) above reports timings for the compact release. Each request ran at batch size one on an Intel Core i9-14900K workstation with an RTX 3080. The routing benchmark cached the fixed catalog’s candidate vectors.
 
 | Paired test sample | Requests | Stock Needle 3 CPU | Decision head CPU | Decision head RTX 3080 |
 |---|---:|---:|---:|---:|
