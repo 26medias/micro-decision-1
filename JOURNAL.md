@@ -95,3 +95,7 @@ Tested the 37.97 MB compact release on the same 2,021 examples and both option o
 ## 2026-12-01 · Original Needle 3 transfer
 
 Used the untouched native 20-layer archive for all 2,021 generic Choice cases in both orders. On the primary order it proposed 259 valid selections, of which 73 were correct. The SDK released 17 correct selections by default. Supplying the original BFCL tools directly changed the result: it proposed the correct function on 187/200 cases and released 177 correct calls. Reversing the schemas also yielded 187 correct proposals. The two native-tool passes agreed on 184 of 194 cases with a valid selection in both orders. This test graded only the selected function name. [Results, scoring rules and per-case records](benchmarks/choice-transfer/stock/README.md)
+
+## Hosted Jev on external decisions
+
+Ran Jev 1.14.0 on all 2,021 saved transfer cases in each order. Verified 4,042 unique case/order responses and the served model ID. Jev answered 1,855 primary and 1,857 reversed cases correctly and kept the same candidate identity in 1,955 pairs. On BFCL it selected all 200 correct tool names in the primary order. [Accuracy by task and per-case records](benchmarks/choice-transfer/jev/README.md)

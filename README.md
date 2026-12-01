@@ -30,6 +30,8 @@ Sizes use decimal MB. JAX expands weights to float32 in memory. The parameter co
 
 ## Compact Needle vs TypeSafe Jev
 
+On **2,021 external single-choice cases**, hosted Jev scored **91.79%**, the full-depth Choice head scored **25.88%**, and the six-layer Choice head scored **25.53%**. Jev kept the same answer after reversing the options on 96.73% of cases. [Per-task results and predictions](benchmarks/choice-transfer/jev/README.md)
+
 On **582 paired test requests**, compact Needle answered seven more banking requests correctly. Jev 1.14.0 answered thirteen more assistant requests and sixteen more Open-Jev questions correctly. Local Needle had lower median latency on all three tasks.
 
 | Task | Cases | Needle accuracy | Jev accuracy | Needle median | Jev median |
