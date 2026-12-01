@@ -9,11 +9,22 @@ A local model that picks from your list and gives every option a score.</p>
 
 <p align="center">
   <img alt="Backbone: Cactus Needle 3" src="https://img.shields.io/badge/backbone-Needle_3-246862?style=flat-square">
+  <img alt="Parameters per decision model: 121.15 million" src="https://img.shields.io/badge/parameters-121.15M-246862?style=flat-square">
   <img alt="Unpacked bundle: 37.97 MB" src="https://img.shields.io/badge/unpacked-37.97_MB-d4613b?style=flat-square">
   <img alt="Runtime: Python and JAX" src="https://img.shields.io/badge/runtime-Python_%2B_JAX-374956?style=flat-square">
 </p>
 
 <p align="center"><a href="#try-it-locally"><strong>Try it locally</strong></a> · <a href="#compact-needle-vs-typesafe-jev"><strong>Needle vs Jev</strong></a> · <a href="#test-results">Full test results</a> · <a href="#model-card">Read the model card</a> · <a href="docs/architecture.md">Learn how it works</a></p>
+
+**Model size: 121.15 million parameters per decision model.** Each uses 120,948,784 frozen backbone parameters and 196,608 trained head parameters. The three heads share the backbone.
+
+| Compact release | Size on disk |
+|---|---:|
+| Quantized backbone | 35.34 MB |
+| Backbone + one task head | 36.15–36.18 MB |
+| All three heads, backbone, tokenizer, and inference code | **37.97 MB unpacked · 35.84 MB zipped** |
+
+Sizes use decimal MB. JAX expands weights to float32 in memory. The parameter count excludes the stock confidence head, which the decision models skip. [Compact release details](COMPACT.md)
 
 ## Compact Needle vs TypeSafe Jev
 
