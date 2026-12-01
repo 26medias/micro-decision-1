@@ -13,7 +13,7 @@ A local model that picks from your list and gives every option a score.</p>
   <img alt="Runtime: Python and JAX" src="https://img.shields.io/badge/runtime-Python_%2B_JAX-374956?style=flat-square">
 </p>
 
-<p align="center"><a href="#try-it-locally"><strong>Try it locally</strong></a> · <a href="#test-results">See the scores</a> · <a href="#model-card">Read the model card</a></p>
+<p align="center"><a href="#try-it-locally"><strong>Try it locally</strong></a> · <a href="#test-results">See the scores</a> · <a href="#model-card">Read the model card</a> · <a href="docs/architecture.md">Learn how it works</a></p>
 
 ## The missing-card test
 
