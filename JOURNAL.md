@@ -53,3 +53,7 @@ Repeat the original training subset, eligibility limits and validation order. St
 Epoch 30 won validation selection. Accuracy rose from 51.83% to 65.83% on the same 600 validation rows, and Brier score fell from 0.47288 to 0.40373. On 1,060 eligible test rows the new head reached 61.98% and Brier 0.44558. The short-input mixed decision benchmark remains below 70%. No formal OOD evaluation was run.
 
 A fresh two-option smoke test exposed a failure. Given “A blue cube is on the table” and “What color is it?”, the Open-Jev head chose red over blue with 99.16% probability. The head's raw softmax can be confidently wrong on an unfamiliar prompt.
+
+## Stock Needle 3 benchmark
+
+Compared the untouched full-depth native archive with all three trained heads on 582 paired test requests. Stock used an enum selection tool, plus a second evaluation with one tool per intent. The trained heads improved accuracy on all three samples. Their warm CPU and GPU median latencies were lower than the stock native CPU medians. The current JAX weights plus a head occupy about 6.87 times the disk space of the quantized stock archive. See the [paired results, p95 latencies and raw predictions](benchmarks/stock-needle3/README.md).

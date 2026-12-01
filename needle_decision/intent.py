@@ -31,7 +31,7 @@ def datasets():
     yield "clinc150", clinc["train"], clinc["val"], clinc["test"]
 
 
-def encoder():
+def encoder(batch_size=32):
     p, c = load_checkpoint("checkpoints/needle3.safetensors")
     c.dtype = "float32"
     model = SimpleAttentionNetwork(c)
@@ -55,9 +55,9 @@ def encoder():
         lengths = np.array([len(s) for s in tokens])
         width = int(np.ceil(lengths.max() / 16) * 16)
         features = []
-        for start in range(0, len(tokens), 32):
-            batch = tokens[start : start + 32]
-            ids = np.zeros((32, width), np.int32)
+        for start in range(0, len(tokens), batch_size):
+            batch = tokens[start : start + batch_size]
+            ids = np.zeros((batch_size, width), np.int32)
             mask = np.zeros_like(ids)
             for i, s in enumerate(batch):
                 ids[i, : len(s)] = s
