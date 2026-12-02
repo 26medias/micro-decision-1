@@ -240,12 +240,6 @@ For Open-Jev, a selection counts as correct when its target probability is tied 
 
 **Provenance.** The Cactus backbone carries the Apache 2.0 license. Banking77 and CLINC150 come from their original dataset repositories. The Open-Jev release marks its generated material CC0 and documents separate terms for upstream wording. [Backbone license](https://huggingface.co/Cactus-Compute/needle3/blob/c95d25b4efa1e9601e785d92438e4ade0dbddbf8/LICENSE) · [Banking77](https://github.com/PolyAI-LDN/task-specific-datasets/tree/master/banking_data) · [CLINC150](https://github.com/clinc/oos-eval) · [Open-Jev data card](https://huggingface.co/datasets/ZefanCai/Open-Jev)
 
-## Small boards
-
-How small can a banking router get? The standalone **680,182-byte Banking77 student** reached **89.51%** on the official banking test. A student of the same size trained on labels alone reached 89.94%, so the teacher did not help here. Both have a fixed vocabulary of 77 banking intents. The portable C99 scorer reproduced all 3,080 student predictions on the host and cross-compiled for ESP32-S3. [Student weights, C runner and training recipe](benchmarks/distillation/README.md)
-
-The generic model is not on a microcontroller yet. The tested ESP32-S3 had 4 MiB flash and 2 MiB PSRAM, and even the smallest two-layer Needle export needed 6,878,464 bytes before a head or tokenizer. The RP2040 probe identified the chip, but USB permissions prevented a physical flash-size reading. Neither board has a verified on-device run of the generic model. [Hardware trial and experiment journal](JOURNAL.md)
-
 ## Train your own heads
 
 After setup, fetch the pinned datasets and train the full-depth heads on a local GPU. The backbone stays frozen, so training runs on cached features.
